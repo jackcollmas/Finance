@@ -62,6 +62,10 @@
                         <span class="utility-icon">💰</span>
                         <span>Manage Savings</span>
                     </button>
+                    <button class="utility-btn" onclick="openExpectedMoneyModal()">
+                        <span class="utility-icon">📝</span>
+                        <span>Expected Money</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -73,6 +77,13 @@
                 <span>📤</span>
             </button>
         </header>
+
+        <!-- Expected Money Ticker -->
+        <div id="expectedMoneyTicker" class="ticker-container" style="display: none;" onclick="openExpectedMoneyModal()">
+            <div class="ticker-wrapper">
+                <div class="ticker-content" id="tickerContent"></div>
+            </div>
+        </div>
 
         <!-- Total Overview -->
         <section class="overview">
@@ -777,6 +788,41 @@
             </div>
             <div class="contributions-list" id="savingsDepositsList">
                 <div class="empty-state">No deposits yet</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Expected Money -->
+    <div id="expectedMoneyModal" class="modal">
+        <div class="modal-content transactions-modal">
+            <div class="savings-header">
+                <h3>📝 Expected Money</h3>
+                <button class="btn-primary" onclick="addExpectedMoney()">+ Add Note</button>
+            </div>
+            <div class="savings-list" id="expectedMoneyList">
+                <div class="empty-state">No expected money notes yet</div>
+            </div>
+            <div id="expectedMoneyTotal" class="profit-summary" style="display: none; margin-top: 1rem;">
+                <div class="summary-item">
+                    <span>Total Expected:</span>
+                    <strong id="totalExpected" style="color: var(--success);">₦0.00</strong>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeExpectedMoneyModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Add Expected Money Note -->
+    <div id="addExpectedMoneyModal" class="modal">
+        <div class="modal-content">
+            <h3 id="expectedMoneyModalTitle">Add Expected Money</h3>
+            <input type="text" id="expectedMoneyNote" placeholder="Note (e.g., School reimbursement from parents)" required>
+            <input type="number" id="expectedMoneyAmount" placeholder="Amount" min="0" step="0.01" required>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeAddExpectedMoneyModal()">Cancel</button>
+                <button class="btn-primary" id="expectedMoneySubmitBtn" onclick="confirmAddExpectedMoney()">Add</button>
             </div>
         </div>
     </div>

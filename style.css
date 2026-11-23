@@ -1544,6 +1544,129 @@ body {
     }
 }
 
+/* Expected Money Ticker */
+.ticker-container {
+    background: linear-gradient(90deg, var(--warning) 0%, #f59e0b 100%);
+    color: white;
+    padding: 0.75rem 0;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+    transition: all 0.2s;
+}
+
+.ticker-container:hover {
+    background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.ticker-wrapper {
+    display: flex;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ticker-content {
+    display: inline-flex;
+    animation: scroll-ticker 7s linear infinite;
+    padding-left: 100%;
+}
+
+@keyframes scroll-ticker {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-right: 3rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+.ticker-icon {
+    font-size: 1.25rem;
+}
+
+.ticker-note {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ticker-amount {
+    font-weight: 700;
+    font-size: 1.125rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+}
+
+/* Expected Money List */
+.expected-money-item {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--warning);
+    box-shadow: var(--shadow);
+}
+
+.expected-money-top {
+    display: flex;
+    align-items: start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.expected-money-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.expected-money-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.expected-money-note {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+    word-wrap: break-word;
+}
+
+.expected-money-amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--warning);
+}
+
+.expected-money-date {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 0.25rem;
+}
+
+.expected-money-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+}
+
+.expected-money-actions .btn-small {
+    width: 100%;
+}
+
 /* Savings Management */
 .savings-header {
     display: flex;

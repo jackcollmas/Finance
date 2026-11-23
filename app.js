@@ -14,7 +14,8 @@ let state = {
         seed: 0
     },
     calcHistory: [],
-    transactions: []
+    transactions: [],
+    expectedMoney: [] // Notes for expected money/reimbursements
 };
 
 // Current action tracking
@@ -102,6 +103,11 @@ function initializeDefaultAccounts() {
         state.obligations = { tithe: 0, seed: 0 };
         saveState();
     }
+    // Ensure expectedMoney exists
+    if (!state.expectedMoney) {
+        state.expectedMoney = [];
+        saveState();
+    }
 }
 
 function getDefaultIcon(accountKey) {
@@ -184,6 +190,7 @@ function render() {
     renderDebts();
     renderTotal();
     renderObligations();
+    renderExpectedMoneyTicker();
 }
 
 function renderTotal() {
@@ -1006,6 +1013,175 @@ function closeAddSavingsMoneyModal() {
 function closeSavingsDepositsModal() {
     closeAllModals();
     currentSavingsKey = null;
+}
+
+// Expected Money Functions
+let currentExpectedMoneyId = null;
+
+function openExpectedMoneyModal() {
+    renderExpectedMoneyList();
+    showModal('expectedMoneyModal');
+}
+
+function closeExpectedMoneyModal() {
+    closeAllModals();
+}
+
+function renderExpectedMoneyList() {
+    const list = document.getElementById('expectedMoneyList');
+    
+    if (!state.expectedMoney) {
+        state.expectedMoney = [];
+    }
+    
+    if (state.expectedMoney.length === 0) {
+        list.innerHTML = '<div class="empty-state">No expected money notes yet</div>';
+        document.getElementById('expectedMoneyTotal').style.display = 'none';
+    } else {
+        list.innerHTML = state.expectedMoney.map(note => `
+            <div class="expected-money-item">
+                <div class="expected-money-top">
+                    <div class="expected-money-icon">📝</div>
+                    <div class="expected-money-details">
+                        <div class="expected-money-note">${note.note}</div>
+                        <div class="expected-money-amount">${formatCurrency(note.amount)}</div>
+                        <div class="expected-money-date">${formatDate(note.date)}</div>
+                    </div>
+                </div>
+                <div class="expected-money-actions">
+                    <button class="btn-small btn-primary" onclick="editExpectedMoney('${note.id}')">Edit</button>
+                    <button class="btn-small btn-danger" onclick="deleteExpectedMoney('${note.id}')">Delete</button>
+                </div>
+            </div>
+        `).join('');
+        
+        // Show total
+        const total = state.expectedMoney.reduce((sum, n) => sum + n.amount, 0);
+        document.getElementById('totalExpected').textContent = formatCurrency(total);
+        document.getElementById('expectedMoneyTotal').style.display = 'block';
+    }
+    
+    // Update ticker
+    renderExpectedMoneyTicker();
+}
+
+function renderExpectedMoneyTicker() {
+    const ticker = document.getElementById('expectedMoneyTicker');
+    const content = document.getElementById('tickerContent');
+    
+    if (!state.expectedMoney || state.expectedMoney.length === 0) {
+        ticker.style.display = 'none';
+        return;
+    }
+    
+    ticker.style.display = 'block';
+    
+    // Create ticker items - duplicate for seamless loop
+    const items = state.expectedMoney.map(note => {
+        const truncatedNote = note.note.split(' ').slice(0, 10).join(' ') + (note.note.split(' ').length > 10 ? '...' : '');
+        return `
+            <span class="ticker-item">
+                <span class="ticker-icon">📢</span>
+                <span class="ticker-note">${truncatedNote}</span>
+                <span class="ticker-amount">${formatCurrency(note.amount)}</span>
+            </span>
+        `;
+    }).join('');
+    
+    // Duplicate items for seamless scrolling
+    content.innerHTML = items + items;
+}
+
+function addExpectedMoney() {
+    currentExpectedMoneyId = null;
+    document.getElementById('expectedMoneyModalTitle').textContent = 'Add Expected Money';
+    document.getElementById('expectedMoneyNote').value = '';
+    document.getElementById('expectedMoneyAmount').value = '';
+    document.getElementById('expectedMoneySubmitBtn').textContent = 'Add';
+    
+    showModal('addExpectedMoneyModal');
+    setTimeout(() => document.getElementById('expectedMoneyNote').focus(), 100);
+}
+
+function editExpectedMoney(id) {
+    const note = state.expectedMoney.find(n => n.id === id);
+    if (!note) return;
+    
+    currentExpectedMoneyId = id;
+    document.getElementById('expectedMoneyModalTitle').textContent = 'Edit Expected Money';
+    document.getElementById('expectedMoneyNote').value = note.note;
+    document.getElementById('expectedMoneyAmount').value = note.amount;
+    document.getElementById('expectedMoneySubmitBtn').textContent = 'Update';
+    
+    // Close the list modal first
+    closeExpectedMoneyModal();
+    
+    showModal('addExpectedMoneyModal');
+    setTimeout(() => document.getElementById('expectedMoneyNote').focus(), 100);
+}
+
+function confirmAddExpectedMoney() {
+    const note = document.getElementById('expectedMoneyNote').value.trim();
+    const amount = parseFloat(document.getElementById('expectedMoneyAmount').value);
+    
+    if (!note) {
+        alert('Please enter a note');
+        return;
+    }
+    
+    if (!amount || amount <= 0) {
+        alert('Please enter a valid amount');
+        return;
+    }
+    
+    if (!state.expectedMoney) {
+        state.expectedMoney = [];
+    }
+    
+    if (currentExpectedMoneyId) {
+        // Update existing
+        const existing = state.expectedMoney.find(n => n.id === currentExpectedMoneyId);
+        if (existing) {
+            existing.note = note;
+            existing.amount = amount;
+        }
+    } else {
+        // Add new
+        state.expectedMoney.push({
+            id: generateId(),
+            note: note,
+            amount: amount,
+            date: new Date().toISOString()
+        });
+    }
+    
+    saveState();
+    renderExpectedMoneyTicker();
+    closeAddExpectedMoneyModal();
+    
+    // Reopen the list modal to show updates
+    openExpectedMoneyModal();
+}
+
+function deleteExpectedMoney(id) {
+    const note = state.expectedMoney.find(n => n.id === id);
+    if (!note) return;
+    
+    showConfirmModal(
+        'Delete Expected Money Note',
+        `Delete "${note.note}"?`,
+        '',
+        () => {
+            state.expectedMoney = state.expectedMoney.filter(n => n.id !== id);
+            saveState();
+            renderExpectedMoneyList();
+        }
+    );
+}
+
+function closeAddExpectedMoneyModal() {
+    closeAllModals();
+    currentExpectedMoneyId = null;
 }
 
 function addSavingsAccount() {
