@@ -259,10 +259,19 @@ function renderObligations() {
     
     // Show indicator if there are obligations
     const toggleBtn = document.getElementById('sidebarToggle');
+    const warningBadge = document.getElementById('titheWarningBadge');
+    
     if (total > 0) {
         toggleBtn.style.background = 'var(--danger)';
     } else {
         toggleBtn.style.background = 'var(--warning)';
+    }
+    
+    // Show warning badge if tithe >= 5000
+    if (tithe >= 5000) {
+        warningBadge.style.display = 'flex';
+    } else {
+        warningBadge.style.display = 'none';
     }
 }
 
@@ -1175,7 +1184,8 @@ function deleteExpectedMoney(id) {
             state.expectedMoney = state.expectedMoney.filter(n => n.id !== id);
             saveState();
             renderExpectedMoneyList();
-        }
+        },
+        'Delete'
     );
 }
 
@@ -1586,17 +1596,27 @@ function markProfitPaid(profitId) {
     document.getElementById('markProfitAmount').textContent = formatCurrency(profit.amount);
     document.getElementById('markProfitTithe').textContent = formatCurrency(tithe + other) + ' (already tracked in sidebar)';
 
-    // Reset splits with dynamic accounts
+    // Reset splits with dynamic accounts and Max button
     const splitsContainer = document.getElementById('profitAccountSplits');
     splitsContainer.innerHTML = `
         <div class="split-row">
             <select class="account-select">${generateAccountSelect()}</select>
-            <input type="number" class="split-amount" placeholder="Amount" min="0" step="0.01">
+            <div class="split-amount-wrapper">
+                <input type="number" class="split-amount" placeholder="Amount" min="0" step="0.01" id="profitSplitAmount0">
+                <button class="btn-max" onclick="setProfitMaxAmount(0, ${profit.amount})" title="Set to full profit amount">Max</button>
+            </div>
             <button class="btn-icon-small" onclick="removeProfitSplit(this)" style="display: none;">×</button>
         </div>
     `;
 
     showModal('markProfitPaidModal');
+}
+
+function setProfitMaxAmount(index, amount) {
+    const input = document.getElementById(`profitSplitAmount${index}`);
+    if (input) {
+        input.value = amount;
+    }
 }
 
 function addProfitSplit() {

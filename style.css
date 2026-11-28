@@ -774,6 +774,12 @@ body {
     padding: 1rem;
 }
 
+/* Confirmation Modal - Higher z-index to appear above other modals */
+#confirmModal {
+    z-index: 1100;
+    background: rgba(0, 0, 0, 0.7);
+}
+
 .modal-content {
     background: var(--card-bg);
     border-radius: 16px;
@@ -896,12 +902,41 @@ body {
     font-size: 0.875rem;
 }
 
+.split-amount-wrapper {
+    flex: 1;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
 .split-amount {
     flex: 1;
     padding: 0.625rem;
     border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 0.875rem;
+}
+
+.btn-max {
+    background: var(--success);
+    color: white;
+    border: none;
+    padding: 0.625rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-max:hover {
+    background: #059669;
+    transform: scale(1.05);
+}
+
+.btn-max:active {
+    transform: scale(0.95);
 }
 
 /* Share Modal */
@@ -1071,12 +1106,39 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
     transition: background 0.2s;
 }
 
 .sidebar-toggle:hover {
     background: var(--primary);
+}
+
+.tithe-warning-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--danger);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
 }
 
 .sidebar-content {
