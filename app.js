@@ -285,9 +285,13 @@ function renderAccounts() {
         }))
         .sort((a, b) => a.meta.order - b.meta.order);
 
-    accountsGrid.innerHTML = accountEntries.map(({ key, value, meta }) => `
+    accountsGrid.innerHTML = accountEntries.map(({ key, value, meta }, index) => `
         <div class="account-card" data-account="${key}">
             <button class="delete-btn" onclick="deleteAccount('${key}')" title="Delete account">×</button>
+            <div class="account-reorder-buttons">
+                <button class="btn-reorder" onclick="moveAccountUp('${key}')" ${index === 0 ? 'disabled' : ''} title="Move up">▲</button>
+                <button class="btn-reorder" onclick="moveAccountDown('${key}')" ${index === accountEntries.length - 1 ? 'disabled' : ''} title="Move down">▼</button>
+            </div>
             <div class="account-icon">${meta.icon}</div>
             <div class="account-name">${meta.name}</div>
             <div class="account-amount">${formatCurrency(value)}</div>
@@ -1484,6 +1488,46 @@ function deleteAccount(accountKey) {
             render();
         }
     );
+}
+
+function moveAccountUp(accountKey) {
+    const accounts = Object.entries(state.accountsMeta)
+        .map(([key, meta]) => ({ key, ...meta }))
+        .sort((a, b) => a.order - b.order);
+    
+    const currentIndex = accounts.findIndex(acc => acc.key === accountKey);
+    if (currentIndex <= 0) return; // Already at top
+    
+    // Swap order with the account above
+    const currentOrder = state.accountsMeta[accountKey].order;
+    const aboveKey = accounts[currentIndex - 1].key;
+    const aboveOrder = state.accountsMeta[aboveKey].order;
+    
+    state.accountsMeta[accountKey].order = aboveOrder;
+    state.accountsMeta[aboveKey].order = currentOrder;
+    
+    saveState();
+    renderAccounts();
+}
+
+function moveAccountDown(accountKey) {
+    const accounts = Object.entries(state.accountsMeta)
+        .map(([key, meta]) => ({ key, ...meta }))
+        .sort((a, b) => a.order - b.order);
+    
+    const currentIndex = accounts.findIndex(acc => acc.key === accountKey);
+    if (currentIndex >= accounts.length - 1) return; // Already at bottom
+    
+    // Swap order with the account below
+    const currentOrder = state.accountsMeta[accountKey].order;
+    const belowKey = accounts[currentIndex + 1].key;
+    const belowOrder = state.accountsMeta[belowKey].order;
+    
+    state.accountsMeta[accountKey].order = belowOrder;
+    state.accountsMeta[belowKey].order = currentOrder;
+    
+    saveState();
+    renderAccounts();
 }
 
 function addMoney(account) {
