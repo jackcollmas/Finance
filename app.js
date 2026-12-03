@@ -1498,13 +1498,16 @@ function moveAccountUp(accountKey) {
     const currentIndex = accounts.findIndex(acc => acc.key === accountKey);
     if (currentIndex <= 0) return; // Already at top
     
-    // Swap order with the account above
-    const currentOrder = state.accountsMeta[accountKey].order;
-    const aboveKey = accounts[currentIndex - 1].key;
-    const aboveOrder = state.accountsMeta[aboveKey].order;
+    // Remove the account from its current position
+    const [movedAccount] = accounts.splice(currentIndex, 1);
     
-    state.accountsMeta[accountKey].order = aboveOrder;
-    state.accountsMeta[aboveKey].order = currentOrder;
+    // Insert it one position up
+    accounts.splice(currentIndex - 1, 0, movedAccount);
+    
+    // Reassign all orders sequentially
+    accounts.forEach((acc, index) => {
+        state.accountsMeta[acc.key].order = index;
+    });
     
     saveState();
     renderAccounts();
@@ -1518,13 +1521,16 @@ function moveAccountDown(accountKey) {
     const currentIndex = accounts.findIndex(acc => acc.key === accountKey);
     if (currentIndex >= accounts.length - 1) return; // Already at bottom
     
-    // Swap order with the account below
-    const currentOrder = state.accountsMeta[accountKey].order;
-    const belowKey = accounts[currentIndex + 1].key;
-    const belowOrder = state.accountsMeta[belowKey].order;
+    // Remove the account from its current position
+    const [movedAccount] = accounts.splice(currentIndex, 1);
     
-    state.accountsMeta[accountKey].order = belowOrder;
-    state.accountsMeta[belowKey].order = currentOrder;
+    // Insert it one position down
+    accounts.splice(currentIndex + 1, 0, movedAccount);
+    
+    // Reassign all orders sequentially
+    accounts.forEach((acc, index) => {
+        state.accountsMeta[acc.key].order = index;
+    });
     
     saveState();
     renderAccounts();
