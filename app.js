@@ -11,7 +11,10 @@ let state = {
     completedGoals: [],
     obligations: {
         tithe: 0,
-        seed: 0
+        seed1: 0,
+        seed2: 0,
+        churchBuilding: 0,
+        mum: 0
     },
     calcHistory: [],
     transactions: [],
@@ -100,7 +103,16 @@ function initializeDefaultAccounts() {
     }
     // Ensure obligations exists
     if (!state.obligations) {
-        state.obligations = { tithe: 0, seed: 0 };
+        state.obligations = { tithe: 0, seed1: 0, seed2: 0, churchBuilding: 0, mum: 0 };
+        saveState();
+    }
+    // Migrate old seed to seed1 for backwards compatibility
+    if (state.obligations.seed !== undefined && state.obligations.seed1 === undefined) {
+        state.obligations.seed1 = state.obligations.seed;
+        state.obligations.seed2 = 0;
+        state.obligations.churchBuilding = 0;
+        state.obligations.mum = 0;
+        delete state.obligations.seed;
         saveState();
     }
     // Ensure expectedMoney exists
@@ -144,8 +156,11 @@ function setupEventListeners() {
     const profitPaidCheck = document.getElementById('profitPaidCheck');
     if (profitPaidCheck) {
         profitPaidCheck.addEventListener('change', (e) => {
-            document.getElementById('profitAccountSelect').style.display = 
-                e.target.checked ? 'block' : 'none';
+            const select = document.getElementById('profitAccountSelect');
+            select.style.display = e.target.checked ? 'block' : 'none';
+            if (e.target.checked) {
+                select.innerHTML = generateAccountSelect();
+            }
         });
     }
 
@@ -234,7 +249,9 @@ function renderTotal() {
     
     // Calculate pending obligations
     const totalDebts = state.debts.reduce((sum, d) => sum + d.amount, 0);
-    const pendingObligations = (state.obligations?.tithe || 0) + (state.obligations?.seed || 0);
+    const pendingObligations = (state.obligations?.tithe || 0) + (state.obligations?.seed1 || 0) + 
+                                (state.obligations?.seed2 || 0) + (state.obligations?.churchBuilding || 0) + 
+                                (state.obligations?.mum || 0);
     
     const totalOwed = totalDebts + pendingObligations;
     
@@ -250,11 +267,17 @@ function renderTotal() {
 
 function renderObligations() {
     const tithe = state.obligations?.tithe || 0;
-    const seed = state.obligations?.seed || 0;
-    const total = tithe + seed;
+    const seed1 = state.obligations?.seed1 || 0;
+    const seed2 = state.obligations?.seed2 || 0;
+    const churchBuilding = state.obligations?.churchBuilding || 0;
+    const mum = state.obligations?.mum || 0;
+    const total = tithe + seed1 + seed2 + churchBuilding + mum;
     
     document.getElementById('pendingTithe').textContent = formatCurrency(tithe);
-    document.getElementById('pendingSeed').textContent = formatCurrency(seed);
+    document.getElementById('pendingSeed1').textContent = formatCurrency(seed1);
+    document.getElementById('pendingSeed2').textContent = formatCurrency(seed2);
+    document.getElementById('pendingChurchBuilding').textContent = formatCurrency(churchBuilding);
+    document.getElementById('pendingMum').textContent = formatCurrency(mum);
     document.getElementById('totalPendingObligations').textContent = formatCurrency(total);
     
     // Show indicator if there are obligations
@@ -315,8 +338,11 @@ function renderProfits() {
     } else {
         profitsList.innerHTML = state.profits.map(profit => {
             const tithe = profit.amount * 0.1;
-            const other = profit.amount * 0.1;
-            const total = tithe + other;
+            const seed1 = profit.amount * 0.06;
+            const seed2 = profit.amount * 0.04;
+            const churchBuilding = profit.amount * 0.1;
+            const mum = profit.amount * 0.2;
+            const forYou = profit.amount * 0.5;
             let paidToText = '';
             if (profit.paid) {
                 if (profit.paidTo === 'multiple' && profit.splits) {
@@ -333,7 +359,11 @@ function renderProfits() {
                             <div class="profit-details">
                                 <span>Amount: ${formatCurrency(profit.amount)}</span>
                                 <span class="profit-tithe">Tithe (10%): ${formatCurrency(tithe)}</span>
-                                <span class="profit-tithe">Other (10%): ${formatCurrency(other)}</span>
+                                <span class="profit-tithe">Seed 1 (6%): ${formatCurrency(seed1)}</span>
+                                <span class="profit-tithe">Seed 2 (4%): ${formatCurrency(seed2)}</span>
+                                <span class="profit-tithe">Church Building (10%): ${formatCurrency(churchBuilding)}</span>
+                                <span class="profit-tithe">Mum (20%): ${formatCurrency(mum)}</span>
+                                <span class="profit-tithe">For You (50%): ${formatCurrency(forYou)}</span>
                             </div>
                             ${profit.paid ? `<div class="profit-status">✓ ${paidToText}</div>` : ''}
                         </div>
@@ -350,12 +380,20 @@ function renderProfits() {
     // Update totals
     const totalProfits = state.profits.reduce((sum, p) => sum + p.amount, 0);
     const totalTithe = totalProfits * 0.1;
-    const totalOther = totalProfits * 0.1;
-    const totalSetAside = totalTithe + totalOther;
+    const totalSeed1 = totalProfits * 0.06;
+    const totalSeed2 = totalProfits * 0.04;
+    const totalChurchBuilding = totalProfits * 0.1;
+    const totalMum = totalProfits * 0.2;
+    const totalForYou = totalProfits * 0.5;
+    const totalSetAside = totalTithe + totalSeed1 + totalSeed2 + totalChurchBuilding + totalMum;
     
     document.getElementById('totalProfits').textContent = formatCurrency(totalProfits);
     document.getElementById('totalTithe').textContent = formatCurrency(totalTithe);
-    document.getElementById('totalOther').textContent = formatCurrency(totalOther);
+    document.getElementById('totalSeed1').textContent = formatCurrency(totalSeed1);
+    document.getElementById('totalSeed2').textContent = formatCurrency(totalSeed2);
+    document.getElementById('totalChurchBuilding').textContent = formatCurrency(totalChurchBuilding);
+    document.getElementById('totalMum').textContent = formatCurrency(totalMum);
+    document.getElementById('totalForYou').textContent = formatCurrency(totalForYou);
     document.getElementById('totalSetAside').textContent = formatCurrency(totalSetAside);
 }
 
@@ -1562,17 +1600,22 @@ function confirmMoneyAction() {
         return;
     }
 
+    const accountName = getAccountName(currentAction.account);
+
     if (currentAction.type === 'add') {
         state.accounts[currentAction.account] += amount;
+        // Log transaction for add operation
+        logTransaction('add', `Added ${formatCurrency(amount)} to ${accountName}`, amount, accountName);
     } else {
         if (state.accounts[currentAction.account] < amount) {
-            const accountName = state.accountsMeta[currentAction.account]?.name || currentAction.account;
             showConfirmModal(
                 'Insufficient Funds',
                 `${accountName} has ${formatCurrency(state.accounts[currentAction.account])} but you're trying to subtract ${formatCurrency(amount)}.`,
                 'This will result in a negative balance. Continue anyway?',
                 () => {
                     state.accounts[currentAction.account] -= amount;
+                    // Log transaction for subtract operation
+                    logTransaction('subtract', `Subtracted ${formatCurrency(amount)} from ${accountName}`, amount, accountName);
                     saveState();
                     render();
                     closeMoneyModal();
@@ -1582,6 +1625,8 @@ function confirmMoneyAction() {
             return;
         }
         state.accounts[currentAction.account] -= amount;
+        // Log transaction for subtract operation
+        logTransaction('subtract', `Subtracted ${formatCurrency(amount)} from ${accountName}`, amount, accountName);
     }
 
     saveState();
@@ -1594,6 +1639,8 @@ function addProfit() {
     document.getElementById('profitDescription').value = '';
     document.getElementById('profitAmount').value = '';
     document.getElementById('profitPreview').style.display = 'none';
+    document.getElementById('profitPaidCheck').checked = false;
+    document.getElementById('profitAccountSelect').style.display = 'none';
     showModal('profitModal');
     setTimeout(() => document.getElementById('profitDescription').focus(), 100);
 }
@@ -1601,6 +1648,8 @@ function addProfit() {
 function confirmAddProfit() {
     const description = document.getElementById('profitDescription').value.trim();
     const amount = parseFloat(document.getElementById('profitAmount').value);
+    const markPaidNow = document.getElementById('profitPaidCheck').checked;
+    const account = markPaidNow ? document.getElementById('profitAccountSelect').value : null;
 
     if (!amount || amount <= 0) {
         alert('Please enter a valid amount');
@@ -1611,23 +1660,35 @@ function confirmAddProfit() {
         id: generateId(),
         description: description || 'Profit',
         amount: amount,
-        paid: false,
-        paidTo: null,
+        paid: markPaidNow,
+        paidTo: markPaidNow ? account : null,
         date: new Date().toISOString()
     };
 
+    // If marking as paid now, add the FULL amount to the selected account
+    if (markPaidNow && account) {
+        state.accounts[account] += amount;
+        profit.splits = [{ account: account, amount: amount }];
+    }
+
     state.profits.push(profit);
     
-    // Add 10% to tithe and 10% to seed
+    // Add allocations: 10% tithe, 6% seed1, 4% seed2, 10% church building, 20% mum
     const tithe = amount * 0.1;
-    const seed = amount * 0.1;
+    const seed1 = amount * 0.06;
+    const seed2 = amount * 0.04;
+    const churchBuilding = amount * 0.1;
+    const mum = amount * 0.2;
     
     if (!state.obligations) {
-        state.obligations = { tithe: 0, seed: 0 };
+        state.obligations = { tithe: 0, seed1: 0, seed2: 0, churchBuilding: 0, mum: 0 };
     }
     
     state.obligations.tithe += tithe;
-    state.obligations.seed += seed;
+    state.obligations.seed1 += seed1;
+    state.obligations.seed2 += seed2;
+    state.obligations.churchBuilding += churchBuilding;
+    state.obligations.mum += mum;
     
     saveState();
     render();
@@ -1639,14 +1700,12 @@ function markProfitPaid(profitId) {
     if (!profit) return;
 
     currentProfitId = profitId;
-    const tithe = profit.amount * 0.1;
-    const other = profit.amount * 0.1;
 
     document.getElementById('markProfitDescription').textContent = profit.description;
     document.getElementById('markProfitAmount').textContent = formatCurrency(profit.amount);
-    document.getElementById('markProfitTithe').textContent = formatCurrency(tithe + other) + ' (already tracked in sidebar)';
+    document.getElementById('markProfitTithe').textContent = formatCurrency(profit.amount * 0.5) + ' (50% tracked in sidebar)';
 
-    // Reset splits with dynamic accounts and Max button
+    // Reset splits with dynamic accounts and Max button (FULL profit amount)
     const splitsContainer = document.getElementById('profitAccountSplits');
     splitsContainer.innerHTML = `
         <div class="split-row">
@@ -1720,10 +1779,10 @@ function confirmMarkProfitPaid() {
         return;
     }
 
-    // Verify total matches profit amount
+    // Verify total matches FULL profit amount
     const totalSplits = splits.reduce((sum, split) => sum + split.amount, 0);
     if (Math.abs(totalSplits - profit.amount) > 0.01) {
-        alert(`Total amounts (${formatCurrency(totalSplits)}) must equal profit amount (${formatCurrency(profit.amount)})`);
+        alert(`Total amounts (${formatCurrency(totalSplits)}) must equal full profit amount (${formatCurrency(profit.amount)})`);
         return;
     }
 
@@ -1744,8 +1803,6 @@ function confirmMarkProfitPaid() {
 
 function deleteProfit(profitId) {
     const profit = state.profits.find(p => p.id === profitId);
-    const tithe = profit.amount * 0.1;
-    const seed = profit.amount * 0.1;
     
     showConfirmModal(
         'Delete Profit Entry',
@@ -2442,20 +2499,52 @@ function renderRecentTransactions() {
         });
     }
     
-    // Add debt payments (track in state from now on)
+    // Add debt payments, transfers, edits, adds, subtracts
     if (state.transactions) {
         state.transactions.forEach(t => {
+            let icon = '📋';
+            let color = 'warning';
+            let sign = '-';
+            
             if (t.type === 'debt_payment') {
-                transactions.push({
-                    type: 'debt',
-                    icon: '📋',
-                    description: t.description,
-                    amount: -t.amount,
-                    account: t.account,
-                    date: t.date,
-                    color: 'warning'
-                });
+                icon = '📋';
+                color = 'warning';
+                sign = '-';
+            } else if (t.type === 'goal_deposit') {
+                icon = '🎯';
+                color = 'primary';
+                sign = '-';
+            } else if (t.type === 'savings_deposit') {
+                icon = '💰';
+                color = 'success';
+                sign = '-';
+            } else if (t.type === 'transfer') {
+                icon = '↔️';
+                color = 'primary';
+                sign = '';
+            } else if (t.type === 'edit') {
+                icon = '✏️';
+                color = 'primary';
+                sign = '';
+            } else if (t.type === 'add') {
+                icon = '➕';
+                color = 'success';
+                sign = '+';
+            } else if (t.type === 'subtract') {
+                icon = '➖';
+                color = 'danger';
+                sign = '-';
             }
+            
+            transactions.push({
+                type: t.type,
+                icon: icon,
+                description: t.description,
+                amount: sign === '-' ? -t.amount : t.amount,
+                account: t.account,
+                date: t.date,
+                color: color
+            });
         });
     }
     
@@ -2551,7 +2640,9 @@ function calculateCurrentAfterBillsAndTithe() {
     const totalDebts = state.debts.reduce((sum, d) => sum + d.amount, 0);
     
     // Calculate pending obligations
-    const pendingObligations = (state.obligations?.tithe || 0) + (state.obligations?.seed || 0);
+    const pendingObligations = (state.obligations?.tithe || 0) + (state.obligations?.seed1 || 0) + 
+                                (state.obligations?.seed2 || 0) + (state.obligations?.churchBuilding || 0) + 
+                                (state.obligations?.mum || 0);
     
     // Calculate total owed
     const totalOwed = totalDebts + pendingObligations;
@@ -2571,17 +2662,25 @@ function updateProfitPreview() {
     previewBox.style.display = 'block';
     
     const tithe = amount * 0.1;
-    const seed = amount * 0.1;
+    const seed1 = amount * 0.06;
+    const seed2 = amount * 0.04;
+    const churchBuilding = amount * 0.1;
+    const mum = amount * 0.2;
+    const forYou = amount * 0.5;
     const currentAfter = calculateCurrentAfterBillsAndTithe();
     
-    // Net profit after tithe and seed obligations
-    const netProfit = amount - tithe - seed;
+    // Net profit after all deductions (50% for you)
+    const netProfit = forYou;
     
     // New "After Bills & Tithe" = current + net profit
     const newAfter = currentAfter + netProfit;
     
     document.getElementById('profitPreviewTithe').textContent = formatCurrency(tithe);
-    document.getElementById('profitPreviewSeed').textContent = formatCurrency(seed);
+    document.getElementById('profitPreviewSeed1').textContent = formatCurrency(seed1);
+    document.getElementById('profitPreviewSeed2').textContent = formatCurrency(seed2);
+    document.getElementById('profitPreviewChurchBuilding').textContent = formatCurrency(churchBuilding);
+    document.getElementById('profitPreviewMum').textContent = formatCurrency(mum);
+    document.getElementById('profitPreviewForYou').textContent = formatCurrency(forYou);
     document.getElementById('profitPreviewAfter').textContent = formatCurrency(newAfter);
     document.getElementById('profitPreviewCurrent').textContent = formatCurrency(currentAfter);
 }
