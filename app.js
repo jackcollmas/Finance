@@ -273,12 +273,20 @@ function renderObligations() {
     const mum = state.obligations?.mum || 0;
     const total = tithe + seed1 + seed2 + churchBuilding + mum;
     
-    document.getElementById('pendingTithe').textContent = formatCurrency(tithe);
-    document.getElementById('pendingSeed1').textContent = formatCurrency(seed1);
-    document.getElementById('pendingSeed2').textContent = formatCurrency(seed2);
-    document.getElementById('pendingChurchBuilding').textContent = formatCurrency(churchBuilding);
-    document.getElementById('pendingMum').textContent = formatCurrency(mum);
-    document.getElementById('totalPendingObligations').textContent = formatCurrency(total);
+    // Format with color coding: green for negative (credit), normal for positive (owed)
+    const formatObligation = (amount) => {
+        if (amount < 0) {
+            return `<span style="color: var(--success);">${formatCurrency(amount)}</span>`;
+        }
+        return formatCurrency(amount);
+    };
+    
+    document.getElementById('pendingTithe').innerHTML = formatObligation(tithe);
+    document.getElementById('pendingSeed1').innerHTML = formatObligation(seed1);
+    document.getElementById('pendingSeed2').innerHTML = formatObligation(seed2);
+    document.getElementById('pendingChurchBuilding').innerHTML = formatObligation(churchBuilding);
+    document.getElementById('pendingMum').innerHTML = formatObligation(mum);
+    document.getElementById('totalPendingObligations').innerHTML = formatObligation(total);
     
     // Show indicator if there are obligations
     const toggleBtn = document.getElementById('sidebarToggle');
@@ -286,6 +294,8 @@ function renderObligations() {
     
     if (total > 0) {
         toggleBtn.style.background = 'var(--danger)';
+    } else if (total < 0) {
+        toggleBtn.style.background = 'var(--success)'; // Green if in credit
     } else {
         toggleBtn.style.background = 'var(--warning)';
     }
@@ -2255,10 +2265,9 @@ function confirmPayObligation() {
     }
 
     const totalSplits = splits.reduce((sum, split) => sum + split.amount, 0);
-    if (Math.abs(totalSplits - obligationAmount) > 0.01) {
-        alert(`Payment amounts (${formatCurrency(totalSplits)}) must equal obligation amount (${formatCurrency(obligationAmount)})`);
-        return;
-    }
+    
+    // REMOVED: No longer require exact match - allow partial or overpayments
+    // User can pay any amount they want
 
     // Check sufficient funds
     for (const split of splits) {
@@ -2275,8 +2284,8 @@ function confirmPayObligation() {
         state.accounts[split.account] -= split.amount;
     });
 
-    // Clear obligation
-    state.obligations[currentObligation] = 0;
+    // Reduce obligation by payment amount (can go negative for overpayments)
+    state.obligations[currentObligation] -= totalSplits;
 
     saveState();
     render();

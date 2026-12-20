@@ -1,0 +1,2167 @@
+{
+  "accounts": {
+    "cash_1791906171743": 40500,
+    "zenith_1791906190145": 5462,
+    "palmpay_1791906854855": 31856,
+    "my_opay_1791906898027": 16885,
+    "first_1791906939891": 4000,
+    "cowry_1792190398401": 65700,
+    "bootstrap_1792190412281": 3000,
+    "christmas_1792278048171": 50000,
+    "gtb_1795159925683": 890,
+    "access_1796222169884": 8824,
+    "moniepoint_1796235080332": 1807,
+    "uba_1796984421481": 2500
+  },
+  "accountsMeta": {
+    "cash_1791906171743": {
+      "name": "Cash",
+      "icon": "💰",
+      "order": 0
+    },
+    "zenith_1791906190145": {
+      "name": "Zenith",
+      "icon": "🏦",
+      "order": 1
+    },
+    "palmpay_1791906854855": {
+      "name": "Palmpay",
+      "icon": "📱",
+      "order": 2
+    },
+    "my_opay_1791906898027": {
+      "name": "My Opay",
+      "icon": "🚗",
+      "order": 3
+    },
+    "first_1791906939891": {
+      "name": "First",
+      "icon": "🏦",
+      "order": 4
+    },
+    "cowry_1792190398401": {
+      "name": "Cowry",
+      "icon": "🔒",
+      "order": 10,
+      "type": "locked"
+    },
+    "bootstrap_1792190412281": {
+      "name": "BootStrap",
+      "icon": "🚗",
+      "order": 9,
+      "type": "locked"
+    },
+    "christmas_1792278048171": {
+      "name": "Christmas",
+      "icon": "💰",
+      "order": 11,
+      "type": "locked",
+      "deposits": [
+        {
+          "amount": 30000,
+          "from": "Initial Balance",
+          "date": "2026-10-17T23:00:48.171Z"
+        }
+      ]
+    },
+    "gtb_1795159925683": {
+      "name": "GTB",
+      "icon": "💳",
+      "order": 6
+    },
+    "access_1796222169884": {
+      "name": "access",
+      "icon": "🏦",
+      "order": 5
+    },
+    "moniepoint_1796235080332": {
+      "name": "Moniepoint",
+      "icon": "🏦",
+      "order": 7
+    },
+    "uba_1796984421481": {
+      "name": "UBA",
+      "icon": "🏦",
+      "order": 8
+    }
+  },
+  "profits": [
+    {
+      "id": "mv7597k23lhacq4j4c2",
+      "description": "plvr reward",
+      "amount": 8000,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-10-13T20:39:13.538Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 8000
+        }
+      ]
+    },
+    {
+      "id": "mv8nqfmc4jolwan38ak",
+      "description": "oct 14",
+      "amount": 2200,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-10-14T22:04:16.404Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 2200
+        }
+      ]
+    },
+    {
+      "id": "mv9ur8pzehpv4rt6206",
+      "description": "naija",
+      "amount": 7700,
+      "paid": true,
+      "paidTo": "palmpay_1791906854855",
+      "date": "2026-10-15T18:08:37.607Z",
+      "splits": [
+        {
+          "account": "palmpay_1791906854855",
+          "amount": 7700
+        }
+      ]
+    },
+    {
+      "id": "mvb513m7ipr2lec0unm",
+      "description": "ngalucky 16th oct",
+      "amount": 39400,
+      "paid": true,
+      "paidTo": "palmpay_1791906854855",
+      "date": "2026-10-16T15:43:59.887Z",
+      "splits": [
+        {
+          "account": "palmpay_1791906854855",
+          "amount": 39400
+        }
+      ]
+    },
+    {
+      "id": "mvbhmlhg3pu0zxl5hln",
+      "description": "office oct 16",
+      "amount": 200,
+      "paid": true,
+      "paidTo": "cash_1791906171743",
+      "date": "2026-10-16T21:36:38.213Z",
+      "splits": [
+        {
+          "account": "cash_1791906171743",
+          "amount": 200
+        }
+      ]
+    },
+    {
+      "id": "mvcuyjwqqkrdbety09c",
+      "description": "17th naija",
+      "amount": 133000,
+      "paid": true,
+      "paidTo": "palmpay_1791906854855",
+      "date": "2026-10-17T20:37:37.227Z",
+      "splits": [
+        {
+          "account": "palmpay_1791906854855",
+          "amount": 133000
+        }
+      ]
+    },
+    {
+      "id": "mvu0feqce2278qs0n4a",
+      "description": "work",
+      "amount": 100,
+      "paid": true,
+      "paidTo": "cash_1791906171743",
+      "date": "2026-10-29T20:42:46.742Z",
+      "splits": [
+        {
+          "account": "cash_1791906171743",
+          "amount": 100
+        }
+      ]
+    },
+    {
+      "id": "mvu0ji0xwc71sn4v3eg",
+      "description": "Faida Update",
+      "amount": 16200,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-10-29T20:45:57.633Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 16200
+        }
+      ]
+    },
+    {
+      "id": "mw5vuk5y1ccb1vcuocw",
+      "description": "Binance agent",
+      "amount": 8050,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-11-07T04:07:49.654Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 8050
+        }
+      ]
+    },
+    {
+      "id": "mw5w15u375yjjojod18",
+      "description": "work",
+      "amount": 2500,
+      "paid": true,
+      "paidTo": "cash_1791906171743",
+      "date": "2026-11-07T04:12:57.675Z",
+      "splits": [
+        {
+          "account": "cash_1791906171743",
+          "amount": 2500
+        }
+      ]
+    },
+    {
+      "id": "mwb0nglogutceufq94e",
+      "description": "work nov 10",
+      "amount": 2200,
+      "paid": true,
+      "paidTo": "cash_1791906171743",
+      "date": "2026-11-10T18:21:07.404Z",
+      "splits": [
+        {
+          "account": "cash_1791906171743",
+          "amount": 2200
+        }
+      ]
+    },
+    {
+      "id": "mwdwoodq3a8w9ti9qjb",
+      "description": "work nov12",
+      "amount": 1500,
+      "paid": true,
+      "paidTo": "cash_1791906171743",
+      "date": "2026-11-12T18:53:24.206Z",
+      "splits": [
+        {
+          "account": "cash_1791906171743",
+          "amount": 1500
+        }
+      ]
+    },
+    {
+      "id": "mwf9gl8b8ouclmdzl",
+      "description": "worknov 13",
+      "amount": 2200,
+      "paid": true,
+      "paidTo": "cash_1791906171743",
+      "date": "2026-11-13T17:38:48.059Z",
+      "splits": [
+        {
+          "account": "cash_1791906171743",
+          "amount": 2200
+        }
+      ]
+    },
+    {
+      "id": "mwhgup683e7y77zdnes",
+      "description": "jlebd and bl0ckchain",
+      "amount": 9550,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-11-15T06:41:16.016Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 9550
+        }
+      ]
+    },
+    {
+      "id": "mwkxrvtqrzul4hl6fc",
+      "description": "updatez",
+      "amount": 1376,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-11-17T16:58:16.671Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 1376
+        }
+      ]
+    },
+    {
+      "id": "mwkxs2zziyc1ucbzftp",
+      "description": "update",
+      "amount": 5989,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-11-17T16:58:25.967Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 5989
+        }
+      ]
+    },
+    {
+      "id": "mwtjqglvgipbkagedka",
+      "description": "crypto",
+      "amount": 7034,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-11-23T17:35:11.251Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 7034
+        }
+      ]
+    },
+    {
+      "id": "mx6fyi9vks32qvhbkcp",
+      "description": "onedosh",
+      "amount": 6800,
+      "paid": true,
+      "paidTo": "palmpay_1791906854855",
+      "date": "2026-12-02T18:10:28.483Z",
+      "splits": [
+        {
+          "account": "palmpay_1791906854855",
+          "amount": 6800
+        }
+      ]
+    },
+    {
+      "id": "mxhvrvaxx87ghqp4kbp",
+      "description": "work",
+      "amount": 2000,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-12-10T18:18:40.570Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 2000
+        }
+      ]
+    },
+    {
+      "id": "mxqm0s7tski803at27",
+      "description": "goka",
+      "amount": 28140,
+      "paid": true,
+      "paidTo": "cash_1791906171743",
+      "date": "2026-12-16T20:55:35.897Z",
+      "splits": [
+        {
+          "account": "cash_1791906171743",
+          "amount": 28140
+        }
+      ]
+    },
+    {
+      "id": "mxsmyow7dlenlicamv",
+      "description": "goka",
+      "amount": 73266,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-12-18T06:57:30.248Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 73266
+        }
+      ]
+    },
+    {
+      "id": "mxtjupser0cqcxgx9bn",
+      "description": "goka",
+      "amount": 28800,
+      "paid": true,
+      "paidTo": "my_opay_1791906898027",
+      "date": "2026-12-18T22:18:12.111Z",
+      "splits": [
+        {
+          "account": "my_opay_1791906898027",
+          "amount": 28800
+        }
+      ]
+    },
+    {
+      "id": "mxtxxyxro6kfic65kf",
+      "description": "goka morning",
+      "amount": 45750,
+      "paid": true,
+      "paidTo": "palmpay_1791906854855",
+      "date": "2026-12-19T04:52:38.559Z",
+      "splits": [
+        {
+          "account": "palmpay_1791906854855",
+          "amount": 45750
+        }
+      ]
+    },
+    {
+      "id": "mxv0c4wtw2z5vg3gbmg",
+      "description": "goka",
+      "amount": 85000,
+      "paid": true,
+      "paidTo": "gtb_1795159925683",
+      "date": "2026-12-19T22:47:24.894Z",
+      "splits": [
+        {
+          "account": "gtb_1795159925683",
+          "amount": 85000
+        }
+      ]
+    }
+  ],
+  "debts": [],
+  "obligations": {
+    "tithe": 0,
+    "seed1": 0,
+    "seed2": 438.24,
+    "churchBuilding": 1095.6,
+    "mum": 0
+  },
+  "spendings": [
+    {
+      "id": "mv7ryzdq7qyfbm9v4or",
+      "description": "Portfolio Domain",
+      "amount": 2000,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-10-14T07:15:07.550Z"
+    },
+    {
+      "id": "mv9af411c1bqptnrvai",
+      "description": "data",
+      "amount": 2400,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-10-15T08:39:19.333Z"
+    },
+    {
+      "id": "mv9upepjpjd2n56smi",
+      "description": "orange",
+      "amount": 400,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-10-15T18:07:12.056Z"
+    },
+    {
+      "id": "mv9upn3h6e0hxins2z3",
+      "description": "earbuds",
+      "amount": 300,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-10-15T18:07:22.925Z"
+    },
+    {
+      "id": "mvak1i2d67oi0p6dgsy",
+      "description": "Yt music sub",
+      "amount": 1700,
+      "account": "palmpay_1791906854855",
+      "paid": true,
+      "date": "2026-10-16T05:56:26.677Z"
+    },
+    {
+      "id": "mvb52m6zsjaowc4vxk7",
+      "description": "Risk Funds",
+      "amount": 20000,
+      "account": "palmpay_1791906854855",
+      "paid": true,
+      "date": "2026-10-16T15:45:10.619Z"
+    },
+    {
+      "id": "mvbjit7huxvhr8n3mtp",
+      "description": "plantain",
+      "amount": 1000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-10-16T22:29:40.829Z"
+    },
+    {
+      "id": "mvcz0hnofaam7utktvl",
+      "description": "Buisiness Card",
+      "amount": 3700,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-10-17T22:31:06.084Z"
+    },
+    {
+      "id": "mvovf3skjjpwplqvla",
+      "description": "ngawin",
+      "amount": 2100,
+      "account": "palmpay_1791906854855",
+      "paid": true,
+      "date": "2026-10-26T06:23:43.604Z"
+    },
+    {
+      "id": "mvqwlmhfxt44vyf74c",
+      "description": "Course form",
+      "amount": 1000,
+      "account": "palmpay_1791906854855",
+      "paid": true,
+      "date": "2026-10-27T16:32:19.733Z"
+    },
+    {
+      "id": "mvu1qsobn6j26asr03m",
+      "description": "gozie yt music",
+      "amount": 200,
+      "account": "palmpay_1791906854855",
+      "paid": true,
+      "date": "2026-10-29T21:19:37.643Z"
+    },
+    {
+      "id": "mwago9yjfuiu97k3t1",
+      "description": "Data",
+      "amount": 5500,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-11-10T09:01:53.131Z"
+    },
+    {
+      "id": "mwb14nw3qbgmtqz1ve",
+      "description": "bama",
+      "amount": 100,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-10T18:34:30.003Z"
+    },
+    {
+      "id": "mwdb9vjsb736vx7bdg",
+      "description": "tfare for work",
+      "amount": 3000,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-11-12T08:54:01.721Z"
+    },
+    {
+      "id": "mwdba6237jfsk9vnwtc",
+      "description": "bama",
+      "amount": 800,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-12T08:54:15.339Z"
+    },
+    {
+      "id": "mwf9hitxvif0yjryo4o",
+      "description": "cord",
+      "amount": 1500,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-13T17:39:31.605Z"
+    },
+    {
+      "id": "mwfarjwp7x2b4k8cb5k",
+      "description": "airtime",
+      "amount": 200,
+      "account": "palmpay_1791906854855",
+      "paid": true,
+      "date": "2026-11-13T18:15:19.178Z"
+    },
+    {
+      "id": "mwgiolxqmxvxi0asez",
+      "description": "church",
+      "amount": 3100,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-14T14:44:44.943Z"
+    },
+    {
+      "id": "mwhvx14cqebe52vwngm",
+      "description": "church",
+      "amount": 1000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-15T13:42:59.052Z"
+    },
+    {
+      "id": "mwj3ez6u6dsx1b0shl",
+      "description": "emm cr",
+      "amount": 3000,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-11-16T10:00:39.848Z"
+    },
+    {
+      "id": "mwlwmq9rtmn2x2ki6s",
+      "description": "school",
+      "amount": 2000,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-11-18T09:14:02.752Z"
+    },
+    {
+      "id": "mwlxgjzmzte95jgqytp",
+      "description": "school",
+      "amount": 500,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-11-18T09:37:14.290Z"
+    },
+    {
+      "id": "mwooz4x46v6pkvv53cq",
+      "description": "Yt music",
+      "amount": 1700,
+      "account": "palmpay_1791906854855",
+      "paid": true,
+      "date": "2026-11-20T08:03:03.209Z"
+    },
+    {
+      "id": "mwr7jxcukn5c0hxgbs",
+      "description": "church",
+      "amount": 1000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-22T02:18:38.622Z"
+    },
+    {
+      "id": "mws65xbvmybjep7stqd",
+      "description": "indomie",
+      "amount": 1000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-22T18:27:31.964Z"
+    },
+    {
+      "id": "mwtjeyx20e0a65ch8to",
+      "description": "milo and custard",
+      "amount": 700,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-23T17:26:15.111Z"
+    },
+    {
+      "id": "mww8hu7dlgqd9xqdh7h",
+      "description": "books",
+      "amount": 6000,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-11-25T14:43:51.721Z"
+    },
+    {
+      "id": "mww8ib0jpygm4iusfi",
+      "description": "malt for school",
+      "amount": 1000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-25T14:44:13.507Z"
+    },
+    {
+      "id": "mwymtl1l5ptisscsx6k",
+      "description": "books",
+      "amount": 3000,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-11-27T07:00:26.697Z"
+    },
+    {
+      "id": "mwyrxb194jv37qxva5h",
+      "description": "indomie",
+      "amount": 1000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-11-27T09:23:18.430Z"
+    },
+    {
+      "id": "mx689sm6ay7i1bojin8",
+      "description": "work",
+      "amount": 3000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-02T14:35:18.174Z"
+    },
+    {
+      "id": "mx68ap4df42jk9qwlkv",
+      "description": "access bank",
+      "amount": 3000,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-02T14:36:00.301Z"
+    },
+    {
+      "id": "mx7ljz29nju3njx9qy8",
+      "description": "work",
+      "amount": 3000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-03T13:34:54.273Z"
+    },
+    {
+      "id": "mx7lmeg4rcezjqdv0j",
+      "description": "data",
+      "amount": 2500,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-03T13:36:47.524Z"
+    },
+    {
+      "id": "mx8me8890z1earwk11ch",
+      "description": "airtime",
+      "amount": 200,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-04T06:46:12.010Z"
+    },
+    {
+      "id": "mxafw1h1zlxnusvgpj",
+      "description": "tomato",
+      "amount": 300,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-05T13:19:38.101Z"
+    },
+    {
+      "id": "mxcwi8qn2k1wnbh7dos",
+      "description": "church",
+      "amount": 1800,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-07T06:40:20.159Z"
+    },
+    {
+      "id": "mxcxz8iio414yvhuvhp",
+      "description": "assignment",
+      "amount": 2000,
+      "account": "zenith_1791906190145",
+      "paid": true,
+      "date": "2026-12-07T07:21:32.634Z"
+    },
+    {
+      "id": "mxef5h8g908smp3622",
+      "description": "work",
+      "amount": 2500,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-08T08:10:03.521Z"
+    },
+    {
+      "id": "mxf7q9ge4gfmoo0nnr3",
+      "description": "airtime",
+      "amount": 500,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-08T21:30:02.464Z"
+    },
+    {
+      "id": "mxgfodo2myny785ujia",
+      "description": "church",
+      "amount": 1000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-09T18:00:17.715Z"
+    },
+    {
+      "id": "mxgfyfl541nrvxrnmxr",
+      "description": "food",
+      "amount": 5100,
+      "account": "palmpay_1791906854855",
+      "paid": true,
+      "date": "2026-12-09T18:08:06.762Z"
+    },
+    {
+      "id": "mxgomwe6y56nyeq5ryg",
+      "description": "data",
+      "amount": 2000,
+      "account": "palmpay_1791906854855",
+      "paid": true,
+      "date": "2026-12-09T22:11:05.214Z"
+    },
+    {
+      "id": "mxgoncuxwhufygd4fp",
+      "description": "data",
+      "amount": 1000,
+      "account": "moniepoint_1796235080332",
+      "paid": true,
+      "date": "2026-12-09T22:11:26.553Z"
+    },
+    {
+      "id": "mxha80v8ep6eax60d6",
+      "description": "work",
+      "amount": 3000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-10T08:15:22.725Z"
+    },
+    {
+      "id": "mxhgmnewyezg3nl4rb9",
+      "description": "bc game",
+      "amount": 82,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-10T11:14:42.824Z"
+    },
+    {
+      "id": "mxkn40tuzjlikhpsckh",
+      "description": "card",
+      "amount": 100,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-12T16:39:29.587Z"
+    },
+    {
+      "id": "mxlfteh6np68z6qgs1c",
+      "description": "knockout",
+      "amount": 500,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-13T06:03:02.922Z"
+    },
+    {
+      "id": "mxlfucebqv4fjpewgq",
+      "description": "church",
+      "amount": 1500,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-13T06:03:46.883Z"
+    },
+    {
+      "id": "mxsmx3o10idl7acs0vdv",
+      "description": "data",
+      "amount": 2500,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-18T06:56:16.081Z"
+    },
+    {
+      "id": "mxv06v0zzz6ndwgh3wm",
+      "description": "work",
+      "amount": 6000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-19T22:43:18.803Z"
+    },
+    {
+      "id": "mxv08gyw7czmoye1q6u",
+      "description": "books",
+      "amount": 4500,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-19T22:44:33.896Z"
+    },
+    {
+      "id": "mxv1bx8yxra0szhzhdo",
+      "description": "Emmanuel",
+      "amount": 1000,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-19T23:15:14.578Z"
+    },
+    {
+      "id": "mxvqo9lyspmf7t5z48",
+      "description": "church",
+      "amount": 1500,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-20T11:04:40.871Z"
+    },
+    {
+      "id": "mxvqojwksgstkxgtwgn",
+      "description": "foundation of joy church",
+      "amount": 2000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-20T11:04:54.213Z"
+    },
+    {
+      "id": "mxw33mrwvn5ul2l4x",
+      "description": "seed pledge for church",
+      "amount": 20000,
+      "account": null,
+      "paid": false,
+      "date": "2026-12-20T16:52:33.165Z"
+    },
+    {
+      "id": "mxw34zyio81211ro02",
+      "description": "sabi boy",
+      "amount": 1000,
+      "account": "my_opay_1791906898027",
+      "paid": true,
+      "date": "2026-12-20T16:53:36.906Z"
+    }
+  ],
+  "calcHistory": [
+    {
+      "expression": "119 + 25",
+      "result": 144,
+      "timestamp": "2026-12-19T23:05:53.428Z"
+    },
+    {
+      "expression": "4935 − 1127",
+      "result": 3808,
+      "timestamp": "2026-12-18T07:21:07.372Z"
+    },
+    {
+      "expression": "7184 − 10000",
+      "result": -2816,
+      "timestamp": "2026-12-11T22:41:35.146Z"
+    },
+    {
+      "expression": "3700 − 5300",
+      "result": -1600,
+      "timestamp": "2026-12-08T21:28:24.876Z"
+    },
+    {
+      "expression": "16.5 + 0.5",
+      "result": 17,
+      "timestamp": "2026-12-03T14:35:27.873Z"
+    },
+    {
+      "expression": "14 + 2.5",
+      "result": 16.5,
+      "timestamp": "2026-12-03T14:35:24.877Z"
+    },
+    {
+      "expression": "13 + 18",
+      "result": 31,
+      "timestamp": "2026-12-01T22:04:29.317Z"
+    },
+    {
+      "expression": "7 + 6",
+      "result": 13,
+      "timestamp": "2026-12-01T22:04:26.046Z"
+    },
+    {
+      "expression": "7 + 6",
+      "result": 13,
+      "timestamp": "2026-12-01T22:04:15.880Z"
+    },
+    {
+      "expression": "21.5 + 5",
+      "result": 26.5,
+      "timestamp": "2026-11-22T18:26:04.143Z"
+    }
+  ],
+  "transactions": [
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 200,
+      "account": "My Opay",
+      "date": "2026-10-15T05:08:44.273Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 200,
+      "account": "My Opay",
+      "date": "2026-10-15T05:08:51.996Z"
+    },
+    {
+      "type": "goal_deposit",
+      "description": "Jennifer",
+      "amount": 15000,
+      "account": "Palmpay",
+      "date": "2026-10-16T22:31:39.288Z"
+    },
+    {
+      "type": "goal_deposit",
+      "description": "Land Docs",
+      "amount": 18000,
+      "account": "Palmpay",
+      "date": "2026-10-17T20:38:22.264Z"
+    },
+    {
+      "type": "goal_deposit",
+      "description": "Camp",
+      "amount": 50000,
+      "account": "Palmpay",
+      "date": "2026-10-17T20:57:10.997Z"
+    },
+    {
+      "type": "goal_deposit",
+      "description": "christmas",
+      "amount": 30000,
+      "account": "Palmpay",
+      "date": "2026-10-17T21:02:58.521Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg sunday",
+      "amount": 250,
+      "account": "My Opay",
+      "date": "2026-10-19T21:38:43.968Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "milo",
+      "amount": 100,
+      "account": "My Opay",
+      "date": "2026-10-19T21:38:51.520Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 250,
+      "account": "My Opay",
+      "date": "2026-10-19T21:38:57.718Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "church",
+      "amount": 1000,
+      "account": "My Opay",
+      "date": "2026-10-19T21:39:04.453Z"
+    },
+    {
+      "type": "transfer",
+      "description": "T Cash → Cash",
+      "amount": 200,
+      "account": "T Cash",
+      "date": "2026-10-19T21:39:32.904Z"
+    },
+    {
+      "type": "transfer",
+      "description": "Zenith → My Opay",
+      "amount": 3000,
+      "account": "Zenith",
+      "date": "2026-10-21T05:24:10.676Z"
+    },
+    {
+      "type": "transfer",
+      "description": "T Cash → Cash",
+      "amount": 6000,
+      "account": "T Cash",
+      "date": "2026-10-21T05:24:21.140Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "mummy",
+      "amount": 4700,
+      "account": "Cash",
+      "date": "2026-10-28T21:58:26.609Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "mummy",
+      "amount": 3700,
+      "account": "My Opay",
+      "date": "2026-10-28T21:58:26.614Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 200,
+      "account": "My Opay",
+      "date": "2026-10-29T21:18:12.629Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "offering",
+      "amount": 500,
+      "account": "My Opay",
+      "date": "2026-11-05T10:51:15.333Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 200,
+      "account": "My Opay",
+      "date": "2026-11-05T10:51:15.337Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "indomie",
+      "amount": 1500,
+      "account": "My Opay",
+      "date": "2026-11-05T10:51:15.337Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "plaza",
+      "amount": 3000,
+      "account": "My Opay",
+      "date": "2026-11-05T10:51:15.337Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "transport",
+      "amount": 2000,
+      "account": "My Opay",
+      "date": "2026-11-05T10:51:15.337Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "print",
+      "amount": 600,
+      "account": "My Opay",
+      "date": "2026-11-10T07:37:31.802Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "church",
+      "amount": 500,
+      "account": "My Opay",
+      "date": "2026-11-10T07:37:31.805Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "cooking",
+      "amount": 2000,
+      "account": "My Opay",
+      "date": "2026-11-10T07:37:31.806Z"
+    },
+    {
+      "type": "edit",
+      "description": "Cash balance adjusted (₦-1,500.00)",
+      "amount": 8500,
+      "account": "Cash",
+      "date": "2026-11-10T07:38:32.026Z"
+    },
+    {
+      "type": "edit",
+      "description": "Palmpay balance adjusted (₦-2,206.00)",
+      "amount": 1000,
+      "account": "Palmpay",
+      "date": "2026-11-10T07:38:43.163Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (+₦3,180.00)",
+      "amount": 13356,
+      "account": "My Opay",
+      "date": "2026-11-10T07:39:04.644Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (+₦200.00)",
+      "amount": 11756,
+      "account": "My Opay",
+      "date": "2026-11-10T07:42:09.899Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "meatpie",
+      "amount": 300,
+      "account": "Cash",
+      "date": "2026-11-11T18:04:52.631Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "meatpie",
+      "amount": 1200,
+      "account": "Zenith",
+      "date": "2026-11-11T18:04:52.635Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (+₦212.00)",
+      "amount": 12383,
+      "account": "My Opay",
+      "date": "2026-11-20T07:30:15.564Z"
+    },
+    {
+      "type": "transfer",
+      "description": "My Opay → Palmpay",
+      "amount": 2000,
+      "account": "My Opay",
+      "date": "2026-11-20T07:47:51.738Z"
+    },
+    {
+      "type": "edit",
+      "description": "Palmpay balance adjusted (₦-24.00)",
+      "amount": 1076,
+      "account": "Palmpay",
+      "date": "2026-11-22T12:36:02.477Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (+₦307.00)",
+      "amount": 10690,
+      "account": "My Opay",
+      "date": "2026-11-22T12:37:45.161Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (+₦219.00)",
+      "amount": 8943,
+      "account": "My Opay",
+      "date": "2026-11-27T07:02:10.977Z"
+    },
+    {
+      "type": "edit",
+      "description": "Cash balance adjusted (₦-3,500.00)",
+      "amount": 7000,
+      "account": "Cash",
+      "date": "2026-12-01T21:57:29.746Z"
+    },
+    {
+      "type": "edit",
+      "description": "Palmpay balance adjusted (₦-1,076.00)",
+      "amount": 0,
+      "account": "Palmpay",
+      "date": "2026-12-01T21:57:39.518Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (₦-673.00)",
+      "amount": 8270,
+      "account": "My Opay",
+      "date": "2026-12-01T21:57:52.076Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 350,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.403Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 400,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.404Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 400,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.404Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 400,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.404Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 400,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.405Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "church",
+      "amount": 500,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.405Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 400,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.406Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "card",
+      "amount": 500,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.406Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg and shoes",
+      "amount": 500,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.407Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 600,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.408Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "cash",
+      "amount": 100,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.408Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 100,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.408Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 500,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.409Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "seed offering",
+      "amount": 500,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.409Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 250,
+      "account": "My Opay",
+      "date": "2026-12-01T21:59:42.410Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (+₦3,000.00)",
+      "amount": 6770,
+      "account": "My Opay",
+      "date": "2026-12-02T18:13:28.382Z"
+    },
+    {
+      "type": "edit",
+      "description": "Palmpay balance adjusted (₦-6,800.00)",
+      "amount": 0,
+      "account": "Palmpay",
+      "date": "2026-12-02T18:24:23.217Z"
+    },
+    {
+      "type": "edit",
+      "description": "Moniepoint balance adjusted (+₦2,807.00)",
+      "amount": 2807,
+      "account": "Moniepoint",
+      "date": "2026-12-02T18:24:35.684Z"
+    },
+    {
+      "type": "transfer",
+      "description": "My Opay → Zenith",
+      "amount": 18000,
+      "account": "My Opay",
+      "date": "2026-12-03T13:27:56.560Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (+₦2,951.00)",
+      "amount": 3921,
+      "account": "My Opay",
+      "date": "2026-12-03T13:28:26.173Z"
+    },
+    {
+      "type": "edit",
+      "description": "Zenith balance adjusted (₦-11,976.00)",
+      "amount": 7790,
+      "account": "Zenith",
+      "date": "2026-12-03T13:34:40.160Z"
+    },
+    {
+      "type": "edit",
+      "description": "Cash balance adjusted (+₦700.00)",
+      "amount": 8800,
+      "account": "Cash",
+      "date": "2026-12-03T19:39:03.202Z"
+    },
+    {
+      "type": "edit",
+      "description": "Cash balance adjusted (+₦1,000.00)",
+      "amount": 9800,
+      "account": "Cash",
+      "date": "2026-12-03T19:41:07.077Z"
+    },
+    {
+      "type": "transfer",
+      "description": "My Opay → Cash",
+      "amount": 200,
+      "account": "My Opay",
+      "date": "2026-12-05T08:40:24.445Z"
+    },
+    {
+      "type": "transfer",
+      "description": "Zenith → Palmpay",
+      "amount": 5600,
+      "account": "Zenith",
+      "date": "2026-12-08T21:26:30.283Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 250,
+      "account": "Cash",
+      "date": "2026-12-08T21:27:53.589Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "tomato for noodles",
+      "amount": 300,
+      "account": "Cash",
+      "date": "2026-12-08T21:27:53.593Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 250,
+      "account": "Cash",
+      "date": "2026-12-08T21:27:53.593Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 250,
+      "account": "Cash",
+      "date": "2026-12-08T21:27:53.594Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "indomie",
+      "amount": 350,
+      "account": "Cash",
+      "date": "2026-12-08T21:27:53.595Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 200,
+      "account": "Cash",
+      "date": "2026-12-08T21:27:53.596Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "ankerchief",
+      "amount": 350,
+      "account": "Cash",
+      "date": "2026-12-11T10:18:38.887Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "pstr food",
+      "amount": 7000,
+      "account": "Cash",
+      "date": "2026-12-11T10:18:38.888Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "tinubu acct",
+      "amount": 3000,
+      "account": "Cash",
+      "date": "2026-12-11T10:18:38.889Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "wifi",
+      "amount": 4650,
+      "account": "Cash",
+      "date": "2026-12-11T10:18:38.889Z"
+    },
+    {
+      "type": "edit",
+      "description": "Cash balance adjusted (₦-1,550.00)",
+      "amount": 50,
+      "account": "Cash",
+      "date": "2026-12-11T10:20:00.310Z"
+    },
+    {
+      "type": "edit",
+      "description": "UBA balance adjusted (+₦2,500.00)",
+      "amount": 2500,
+      "account": "UBA",
+      "date": "2026-12-11T10:20:34.606Z"
+    },
+    {
+      "type": "edit",
+      "description": "Cash balance adjusted (+₦450.00)",
+      "amount": 500,
+      "account": "Cash",
+      "date": "2026-12-11T22:44:13.368Z"
+    },
+    {
+      "type": "edit",
+      "description": "Zenith balance adjusted (₦-87.50)",
+      "amount": 102.5,
+      "account": "Zenith",
+      "date": "2026-12-11T22:45:10.337Z"
+    },
+    {
+      "type": "edit",
+      "description": "Palmpay balance adjusted (+₦33.00)",
+      "amount": 733,
+      "account": "Palmpay",
+      "date": "2026-12-11T22:45:20.588Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (₦-9,100.10)",
+      "amount": 14154,
+      "account": "My Opay",
+      "date": "2026-12-11T22:45:36.914Z"
+    },
+    {
+      "type": "edit",
+      "description": "access balance adjusted (₦-225.00)",
+      "amount": 1775,
+      "account": "access",
+      "date": "2026-12-11T22:45:52.372Z"
+    },
+    {
+      "type": "edit",
+      "description": "Cash balance adjusted (+₦1,100.00)",
+      "amount": 1100,
+      "account": "Cash",
+      "date": "2026-12-16T20:50:22.312Z"
+    },
+    {
+      "type": "edit",
+      "description": "Zenith balance adjusted (+₦5,359.50)",
+      "amount": 5462,
+      "account": "Zenith",
+      "date": "2026-12-16T20:50:53.324Z"
+    },
+    {
+      "type": "edit",
+      "description": "Palmpay balance adjusted (+₦23,120.00)",
+      "amount": 23853,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:51:37.176Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (+₦7,780.00)",
+      "amount": 20334,
+      "account": "My Opay",
+      "date": "2026-12-16T20:51:51.938Z"
+    },
+    {
+      "type": "edit",
+      "description": "access balance adjusted (+₦7,049.00)",
+      "amount": 8824,
+      "account": "access",
+      "date": "2026-12-16T20:52:09.587Z"
+    },
+    {
+      "type": "add",
+      "description": "Added ₦8,900.00 to Palmpay",
+      "amount": 8900,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:53:03.780Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦3,000.00 from Palmpay",
+      "amount": 3000,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:53:18.901Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦28,140.00 from Cash",
+      "amount": 28140,
+      "account": "Cash",
+      "date": "2026-12-16T20:55:42.682Z"
+    },
+    {
+      "type": "add",
+      "description": "Added ₦900.00 to Palmpay",
+      "amount": 900,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:59:02.854Z"
+    },
+    {
+      "type": "transfer",
+      "description": "My Opay → Palmpay",
+      "amount": 7000,
+      "account": "My Opay",
+      "date": "2026-12-16T20:59:09.682Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "cash",
+      "amount": 5000,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:59:16.778Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 500,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:59:16.780Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 400,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:59:16.780Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "indomie",
+      "amount": 1000,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:59:16.781Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "church",
+      "amount": 4000,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:59:16.782Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "mama godwin",
+      "amount": 19000,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:59:16.783Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "card",
+      "amount": 4500,
+      "account": "Palmpay",
+      "date": "2026-12-16T20:59:16.783Z"
+    },
+    {
+      "type": "edit",
+      "description": "Palmpay balance adjusted (₦-400.00)",
+      "amount": 2853,
+      "account": "Palmpay",
+      "date": "2026-12-16T21:00:37.820Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦700.00 from Palmpay",
+      "amount": 700,
+      "account": "Palmpay",
+      "date": "2026-12-18T06:54:14.630Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦44.00 from Palmpay",
+      "amount": 44,
+      "account": "Palmpay",
+      "date": "2026-12-18T06:54:19.259Z"
+    },
+    {
+      "type": "add",
+      "description": "Added ₦2.00 to Palmpay",
+      "amount": 2,
+      "account": "Palmpay",
+      "date": "2026-12-18T06:54:22.741Z"
+    },
+    {
+      "type": "add",
+      "description": "Added ₦4,000.00 to My Opay",
+      "amount": 4000,
+      "account": "My Opay",
+      "date": "2026-12-18T06:56:45.280Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 300,
+      "account": "My Opay",
+      "date": "2026-12-18T07:15:14.660Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "cash",
+      "amount": 3000,
+      "account": "My Opay",
+      "date": "2026-12-18T07:15:14.662Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "cash",
+      "amount": 3000,
+      "account": "My Opay",
+      "date": "2026-12-18T07:15:14.663Z"
+    },
+    {
+      "type": "transfer",
+      "description": "My Opay → Palmpay",
+      "amount": 25000,
+      "account": "My Opay",
+      "date": "2026-12-18T22:18:23.920Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦8,000.00 from My Opay",
+      "amount": 8000,
+      "account": "My Opay",
+      "date": "2026-12-18T22:19:03.587Z"
+    },
+    {
+      "type": "edit",
+      "description": "Cash balance adjusted (+₦26,900.00)",
+      "amount": 28000,
+      "account": "Cash",
+      "date": "2026-12-18T22:22:46.335Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "cash",
+      "amount": 10000,
+      "account": "My Opay",
+      "date": "2026-12-18T22:24:23.915Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 500,
+      "account": "My Opay",
+      "date": "2026-12-18T22:24:23.917Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦240.00 from My Opay",
+      "amount": 240,
+      "account": "My Opay",
+      "date": "2026-12-18T22:24:33.391Z"
+    },
+    {
+      "type": "transfer",
+      "description": "GTB → Palmpay",
+      "amount": 25000,
+      "account": "GTB",
+      "date": "2026-12-19T22:52:06.870Z"
+    },
+    {
+      "type": "transfer",
+      "description": "GTB → Cash",
+      "amount": 25000,
+      "account": "GTB",
+      "date": "2026-12-19T22:52:14.185Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 200,
+      "account": "GTB",
+      "date": "2026-12-19T22:52:32.194Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "egg",
+      "amount": 800,
+      "account": "GTB",
+      "date": "2026-12-19T22:52:32.196Z"
+    },
+    {
+      "type": "debt_payment",
+      "description": "sardine",
+      "amount": 800,
+      "account": "GTB",
+      "date": "2026-12-19T22:52:32.197Z"
+    },
+    {
+      "type": "edit",
+      "description": "GTB balance adjusted (₦-17,851.00)",
+      "amount": 890,
+      "account": "GTB",
+      "date": "2026-12-19T22:55:24.191Z"
+    },
+    {
+      "type": "add",
+      "description": "Added ₦25,700.00 to Christmas",
+      "amount": 25700,
+      "account": "Christmas",
+      "date": "2026-12-19T22:56:02.209Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦5,700.00 from Christmas",
+      "amount": 5700,
+      "account": "Christmas",
+      "date": "2026-12-19T22:56:51.719Z"
+    },
+    {
+      "type": "add",
+      "description": "Added ₦5,700.00 to Cowry",
+      "amount": 5700,
+      "account": "Cowry",
+      "date": "2026-12-19T22:56:58.201Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (₦-11,015.60)",
+      "amount": 6000,
+      "account": "My Opay",
+      "date": "2026-12-19T22:59:03.937Z"
+    },
+    {
+      "type": "edit",
+      "description": "Cash balance adjusted (+₦1,500.00)",
+      "amount": 44000,
+      "account": "Cash",
+      "date": "2026-12-19T23:04:53.633Z"
+    },
+    {
+      "type": "edit",
+      "description": "Palmpay balance adjusted (+₦3,995.00)",
+      "amount": 101856,
+      "account": "Palmpay",
+      "date": "2026-12-19T23:05:09.160Z"
+    },
+    {
+      "type": "transfer",
+      "description": "Palmpay → My Opay",
+      "amount": 70000,
+      "account": "Palmpay",
+      "date": "2026-12-19T23:10:57.254Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦15,000.00 from My Opay",
+      "amount": 15000,
+      "account": "My Opay",
+      "date": "2026-12-19T23:19:55.862Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦10,000.00 from My Opay",
+      "amount": 10000,
+      "account": "My Opay",
+      "date": "2026-12-19T23:25:19.100Z"
+    },
+    {
+      "type": "edit",
+      "description": "My Opay balance adjusted (₦-1,637.44)",
+      "amount": 18885,
+      "account": "My Opay",
+      "date": "2026-12-19T23:27:16.328Z"
+    },
+    {
+      "type": "subtract",
+      "description": "Subtracted ₦1,000.00 from My Opay",
+      "amount": 1000,
+      "account": "My Opay",
+      "date": "2026-12-20T11:05:03.510Z"
+    }
+  ],
+  "goals": [
+    {
+      "id": "mx793jg6pph86jk60zd",
+      "name": "new phones for fam",
+      "target": 10000000,
+      "current": 0,
+      "date": "2026-12-03T07:46:12.153Z",
+      "contributions": []
+    },
+    {
+      "id": "mx793v4cvei9gs1dgo",
+      "name": "mum",
+      "target": 100000,
+      "current": 0,
+      "date": "2026-12-03T07:46:27.276Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7946x5zmncjfwassg",
+      "name": "laptop",
+      "target": 3000000,
+      "current": 0,
+      "date": "2026-12-03T07:46:42.569Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7960aphet1xhdziyf",
+      "name": "cars",
+      "target": 250000000,
+      "current": 0,
+      "date": "2026-12-03T07:48:07.297Z",
+      "contributions": []
+    },
+    {
+      "id": "mx796gykzfcva3jwbmb",
+      "name": "House",
+      "target": 100000000,
+      "current": 0,
+      "date": "2026-12-03T07:48:28.892Z",
+      "contributions": []
+    },
+    {
+      "id": "mx796pbn1unfktn9jbx",
+      "name": "church",
+      "target": 3000000,
+      "current": 0,
+      "date": "2026-12-03T07:48:39.732Z",
+      "contributions": []
+    },
+    {
+      "id": "mx798n5guwey3t4y9fj",
+      "name": "tech accessories",
+      "target": 3000000,
+      "current": 0,
+      "date": "2026-12-03T07:50:10.228Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7eds8epaid4oi3n4i",
+      "name": "interior",
+      "target": 30000000,
+      "current": 0,
+      "date": "2026-12-03T10:14:08.175Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7ef745vd6sbwzt2xh",
+      "name": "Gaming Setup",
+      "target": 5000000,
+      "current": 0,
+      "date": "2026-12-03T10:15:14.117Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7efrbt5yudi6171wp",
+      "name": "foundation of joy",
+      "target": 50000000,
+      "current": 0,
+      "date": "2026-12-03T10:15:40.313Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7egf56m5abxvci2lo",
+      "name": "emergency fund",
+      "target": 15000000,
+      "current": 0,
+      "date": "2026-12-03T10:16:11.178Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7eh4tgdzg69s9gpa",
+      "name": "investment portfolio",
+      "target": 200000000,
+      "current": 0,
+      "date": "2026-12-03T10:16:44.452Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7ehgvoefdiji3fgh",
+      "name": "Buisiness Capital",
+      "target": 50000000,
+      "current": 0,
+      "date": "2026-12-03T10:17:00.084Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7ektxevdko8mkztdo",
+      "name": "personal development",
+      "target": 5000000,
+      "current": 0,
+      "date": "2026-12-03T10:19:36.963Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7elgkkfmu2to73vfm",
+      "name": "lifestyle for fam",
+      "target": 50000000,
+      "current": 0,
+      "date": "2026-12-03T10:20:06.308Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7emtgi4u4z3c07tym",
+      "name": "traveling and experience",
+      "target": 10000000,
+      "current": 0,
+      "date": "2026-12-03T10:21:09.666Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7eonmwdu9l07tz4kb",
+      "name": "hobby",
+      "target": 3500000,
+      "current": 0,
+      "date": "2026-12-03T10:22:35.432Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7eqr7u01t3fqp9jsyt",
+      "name": "charity",
+      "target": 2500000,
+      "current": 0,
+      "date": "2026-12-03T10:24:13.386Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7f43ii8httsfj7u33",
+      "name": "workers",
+      "target": 10000000,
+      "current": 0,
+      "date": "2026-12-03T10:34:35.855Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7f5o3tbr7ab7fruy6",
+      "name": "education",
+      "target": 5000000,
+      "current": 0,
+      "date": "2026-12-03T10:35:49.193Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7f8qphv468lycb9ue",
+      "name": "Cash room",
+      "target": 10000000,
+      "current": 0,
+      "date": "2026-12-03T10:38:12.533Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7f90kn24mgqjx3sgo",
+      "name": "money in acct",
+      "target": 48000000,
+      "current": 0,
+      "date": "2026-12-03T10:38:25.319Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7f9hmz348p8ngtz2",
+      "name": "Properties",
+      "target": 100000000,
+      "current": 0,
+      "date": "2026-12-03T10:38:47.436Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7fadzzupqemmdqa3a",
+      "name": "brothers education",
+      "target": 50000000,
+      "current": 0,
+      "date": "2026-12-03T10:39:29.375Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7fapspm7y7d98ofqi",
+      "name": "mummy",
+      "target": 50000000,
+      "current": 0,
+      "date": "2026-12-03T10:39:44.665Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7fax7lao58febottn",
+      "name": "daddy",
+      "target": 25000000,
+      "current": 0,
+      "date": "2026-12-03T10:39:54.273Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7ff11vdwnsbgevyge",
+      "name": "crypto/trading",
+      "target": 15000000,
+      "current": 0,
+      "date": "2026-12-03T10:43:05.876Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7fujoxdt9sigwfzbh",
+      "name": "family",
+      "target": 25000000,
+      "current": 0,
+      "date": "2026-12-03T10:55:09.875Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7hzgovfio9epysogl",
+      "name": "bus for church",
+      "target": 27000000,
+      "current": 0,
+      "date": "2026-12-03T11:54:58.495Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7i0m5sq4fd65a3ao9",
+      "name": "extras",
+      "target": 10000000,
+      "current": 0,
+      "date": "2026-12-03T11:55:52.240Z",
+      "contributions": []
+    },
+    {
+      "id": "mx7noxeyzjrok3gvc8",
+      "name": "promotion for saas",
+      "target": 1000000,
+      "current": 0,
+      "date": "2026-12-03T14:34:44.653Z",
+      "contributions": []
+    }
+  ],
+  "completedGoals": [
+    {
+      "id": "mvbjgn09k4z9adh29za",
+      "name": "Jennifer",
+      "target": 15000,
+      "current": 15000,
+      "date": "2026-10-16T22:27:59.481Z",
+      "completedDate": "2026-10-16T22:31:43.349Z"
+    },
+    {
+      "id": "mvbjvfckz2lllk3ygnc",
+      "name": "Land Docs",
+      "target": 18000,
+      "current": 18000,
+      "date": "2026-10-16T22:39:29.396Z",
+      "contributions": [
+        {
+          "amount": 18000,
+          "account": "Palmpay",
+          "date": "2026-10-17T20:38:22.263Z"
+        }
+      ],
+      "completedDate": "2026-10-17T20:38:24.356Z"
+    },
+    {
+      "id": "mvcvngtfiyrhfoau5ag",
+      "name": "Camp",
+      "target": 50000,
+      "current": 50000,
+      "date": "2026-10-17T20:56:59.620Z",
+      "contributions": [
+        {
+          "amount": 50000,
+          "account": "Palmpay",
+          "date": "2026-10-17T20:57:10.997Z"
+        }
+      ],
+      "completedDate": "2026-10-17T20:57:13.999Z"
+    },
+    {
+      "id": "mvcvv1mvr711s5mvy0p",
+      "name": "christmas",
+      "target": 30000,
+      "current": 30000,
+      "date": "2026-10-17T21:02:53.192Z",
+      "contributions": [
+        {
+          "amount": 30000,
+          "account": "Palmpay",
+          "date": "2026-10-17T21:02:58.521Z"
+        }
+      ],
+      "completedDate": "2026-10-17T21:03:00.147Z"
+    }
+  ],
+  "expectedMoney": [
+    {
+      "id": "mxgh68p2rg530f0v0q",
+      "note": "dad card",
+      "amount": 600,
+      "date": "2026-12-09T18:42:10.694Z"
+    },
+    {
+      "id": "mxtk116iurg5dkx6tum",
+      "note": "books mum cookies",
+      "amount": 3000,
+      "date": "2026-12-18T22:23:06.810Z"
+    },
+    {
+      "id": "mxv1gombm47nkgewqqi",
+      "note": "6%",
+      "amount": 1618,
+      "date": "2026-12-19T23:18:56.677Z"
+    }
+  ]
+}
