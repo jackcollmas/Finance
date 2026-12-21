@@ -229,7 +229,12 @@
                     <span id="goalsToggleIcon">▼</span>
                     🎯 Financial Goals
                 </h2>
-                <button class="btn-primary" onclick="addGoal()">+ Add Goal</button>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <select id="goalsStorageAccountSelect" class="account-select" style="max-width: 200px;" onchange="changeGoalsStorageAccount()">
+                        <option value="">Select storage account...</option>
+                    </select>
+                    <button class="btn-primary" onclick="addGoal()">+ Add Goal</button>
+                </div>
             </div>
             <div id="goalsContent" class="section-content">
             <div id="goalsList" class="goals-list"></div>

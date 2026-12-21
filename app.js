@@ -9,6 +9,7 @@ let state = {
     spendings: [],
     goals: [], // Financial goals
     completedGoals: [],
+    goalsStorageAccount: null, // The account where all goals money is stored
     obligations: {
         tithe: 0,
         seed1: 0,
@@ -211,14 +212,25 @@ function render() {
 function renderTotal() {
     const total = Object.values(state.accounts).reduce((sum, val) => sum + val, 0);
     
-    // Calculate liquid (available) total
+    // Calculate liquid (available) total - EXCLUDE goals storage account
     const liquidTotal = Object.entries(state.accounts)
-        .filter(([key]) => state.accountsMeta[key]?.type !== 'locked')
+        .filter(([key]) => {
+            // Exclude locked savings accounts
+            if (state.accountsMeta[key]?.type === 'locked') return false;
+            // Exclude the goals storage account
+            if (key === state.goalsStorageAccount) return false;
+            return true;
+        })
         .reduce((sum, [, val]) => sum + val, 0);
     
-    // Calculate total savings (locked accounts)
+    // Calculate total savings (locked accounts) - EXCLUDE goals storage account
     const savingsTotal = Object.entries(state.accounts)
-        .filter(([key]) => state.accountsMeta[key]?.type === 'locked')
+        .filter(([key]) => {
+            if (state.accountsMeta[key]?.type !== 'locked') return false;
+            // Exclude goals storage account from savings display
+            if (key === state.goalsStorageAccount) return false;
+            return true;
+        })
         .reduce((sum, [, val]) => sum + val, 0);
     
     document.getElementById('totalAmount').textContent = formatCurrency(liquidTotal);
@@ -554,6 +566,13 @@ function closeAssignSpendingModal() {
 function renderGoals() {
     const goalsList = document.getElementById('goalsList');
     
+    // Update storage account dropdown
+    const storageSelect = document.getElementById('goalsStorageAccountSelect');
+    storageSelect.innerHTML = '<option value="">Select storage account...</option>' + generateAccountSelect();
+    if (state.goalsStorageAccount) {
+        storageSelect.value = state.goalsStorageAccount;
+    }
+    
     if (!state.goals || state.goals.length === 0) {
         goalsList.innerHTML = '<div class="empty-state">No financial goals set yet</div>';
         document.getElementById('goalsTotal').style.display = 'none';
@@ -675,6 +694,12 @@ function addMoneyToGoal(goalId) {
     const goal = state.goals.find(g => g.id === goalId);
     if (!goal) return;
 
+    // Check if storage account is set
+    if (!state.goalsStorageAccount) {
+        alert('Please select a storage account for goals first (dropdown at the top of Goals section)');
+        return;
+    }
+
     currentGoalId = goalId;
     const remaining = goal.target - goal.current;
     
@@ -719,20 +744,27 @@ function confirmAddGoalMoney() {
     processGoalDeposit(goal, amount, account);
 }
 
-function processGoalDeposit(goal, amount, account) {
+function processGoalDeposit(goal, amount, fromAccount) {
     goal.current += amount;
-    state.accounts[account] -= amount;
+    
+    // Deduct from source account
+    state.accounts[fromAccount] -= amount;
+    
+    // Add to goals storage account
+    if (state.goalsStorageAccount) {
+        state.accounts[state.goalsStorageAccount] += amount;
+    }
     
     // Track contribution
     if (!goal.contributions) goal.contributions = [];
     goal.contributions.push({
         amount: amount,
-        account: getAccountName(account),
+        account: getAccountName(fromAccount),
         date: new Date().toISOString()
     });
     
     // Log transaction
-    logTransaction('goal_deposit', goal.name, amount, getAccountName(account));
+    logTransaction('goal_deposit', goal.name, amount, getAccountName(fromAccount));
     
     saveState();
     render();
@@ -779,9 +811,15 @@ function deleteContribution(goalId, contributionIndex) {
     showConfirmModal(
         'Delete Contribution',
         `Remove ${formatCurrency(contribution.amount)} contribution?`,
-        'This will reduce the goal progress.',
+        'This will reduce the goal progress and remove money from the storage account.',
         () => {
             goal.current -= contribution.amount;
+            
+            // Remove from storage account
+            if (state.goalsStorageAccount) {
+                state.accounts[state.goalsStorageAccount] -= contribution.amount;
+            }
+            
             goal.contributions.splice(contributionIndex, 1);
             
             saveState();
@@ -803,13 +841,18 @@ function completeGoal(goalId) {
     showConfirmModal(
         'Complete Goal',
         `Mark "${goal.name}" as complete?`,
-        'This will move it to completed goals.',
+        'Money will remain in the goals storage account. You can manually transfer it out if needed.',
         () => {
             if (!state.completedGoals) state.completedGoals = [];
             
             goal.completedDate = new Date().toISOString();
             state.completedGoals.push(goal);
             state.goals = state.goals.filter(g => g.id !== goalId);
+            
+            // Remove money from storage account when completing
+            if (state.goalsStorageAccount && goal.current > 0) {
+                state.accounts[state.goalsStorageAccount] -= goal.current;
+            }
             
             saveState();
             render();
@@ -824,8 +867,13 @@ function deleteGoal(goalId) {
     showConfirmModal(
         'Delete Goal',
         `Delete "${goal.name}"?`,
-        goal.current > 0 ? `You have ${formatCurrency(goal.current)} allocated to this goal. This will not return money to your accounts.` : '',
+        goal.current > 0 ? `You have ${formatCurrency(goal.current)} allocated. This will be removed from the storage account.` : '',
         () => {
+            // Remove money from storage account
+            if (state.goalsStorageAccount && goal.current > 0) {
+                state.accounts[state.goalsStorageAccount] -= goal.current;
+            }
+            
             state.goals = state.goals.filter(g => g.id !== goalId);
             saveState();
             render();
@@ -884,6 +932,47 @@ function closeGoalModal() {
 function closeAddGoalMoneyModal() {
     closeAllModals();
     currentGoalId = null;
+}
+
+function changeGoalsStorageAccount() {
+    const newAccount = document.getElementById('goalsStorageAccountSelect').value;
+    
+    if (!newAccount) {
+        state.goalsStorageAccount = null;
+        saveState();
+        return;
+    }
+    
+    const oldAccount = state.goalsStorageAccount;
+    const totalGoalsMoney = (state.goals || []).reduce((sum, g) => sum + g.current, 0);
+    
+    // If changing from an existing account, transfer the money
+    if (oldAccount && oldAccount !== newAccount && totalGoalsMoney > 0) {
+        const oldName = getAccountName(oldAccount);
+        const newName = getAccountName(newAccount);
+        
+        if (confirm(`Transfer ${formatCurrency(totalGoalsMoney)} in goals from ${oldName} to ${newName}?`)) {
+            // Transfer money between accounts
+            state.accounts[oldAccount] -= totalGoalsMoney;
+            state.accounts[newAccount] += totalGoalsMoney;
+            
+            // Log the transfer
+            logTransaction('transfer', `Goals money: ${oldName} → ${newName}`, totalGoalsMoney, oldName);
+        } else {
+            // User cancelled, revert the selection
+            document.getElementById('goalsStorageAccountSelect').value = oldAccount || '';
+            return;
+        }
+    }
+    
+    // If setting for the first time and there's existing goals money, add it to the account
+    if (!oldAccount && newAccount && totalGoalsMoney > 0) {
+        state.accounts[newAccount] += totalGoalsMoney;
+    }
+    
+    state.goalsStorageAccount = newAccount;
+    saveState();
+    render();
 }
 
 function closeCompletedGoalsModal() {

@@ -1,13 +1,13 @@
 {
   "accounts": {
-    "cash_1791906171743": 40500,
-    "zenith_1791906190145": 5462,
-    "palmpay_1791906854855": 31856,
-    "my_opay_1791906898027": 16885,
+    "cash_1791906171743": 33000,
+    "zenith_1791906190145": 7462,
+    "palmpay_1791906854855": 1856,
+    "my_opay_1791906898027": 6885,
     "first_1791906939891": 4000,
     "cowry_1792190398401": 65700,
     "bootstrap_1792190412281": 3000,
-    "christmas_1792278048171": 50000,
+    "christmas_1792278048171": 48000,
     "gtb_1795159925683": 890,
     "access_1796222169884": 8824,
     "moniepoint_1796235080332": 1807,
@@ -876,8 +876,8 @@
       "id": "mxw33mrwvn5ul2l4x",
       "description": "seed pledge for church",
       "amount": 20000,
-      "account": null,
-      "paid": false,
+      "account": "my_opay_1791906898027",
+      "paid": true,
       "date": "2026-12-20T16:52:33.165Z"
     },
     {
@@ -887,9 +887,46 @@
       "account": "my_opay_1791906898027",
       "paid": true,
       "date": "2026-12-20T16:53:36.906Z"
+    },
+    {
+      "id": "mxwhs5mzz4409vi2br",
+      "description": "gameboy",
+      "amount": 3500,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-20T23:43:31.980Z"
+    },
+    {
+      "id": "mxwhse0rfeubouzrgjm",
+      "description": "chargers",
+      "amount": 6500,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-20T23:43:42.843Z"
+    },
+    {
+      "id": "mxwyvwox2lr50azz3xh",
+      "description": "Pointer",
+      "amount": 1500,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-21T07:42:20.481Z"
+    },
+    {
+      "id": "mxx6flqdd5rekkaqdss",
+      "description": "pointer",
+      "amount": 1000,
+      "account": "cash_1791906171743",
+      "paid": true,
+      "date": "2026-12-21T11:13:36.710Z"
     }
   ],
   "calcHistory": [
+    {
+      "expression": "6500 + 3500",
+      "result": 10000,
+      "timestamp": "2026-12-20T23:43:49.895Z"
+    },
     {
       "expression": "119 + 25",
       "result": 144,
@@ -934,11 +971,6 @@
       "expression": "7 + 6",
       "result": 13,
       "timestamp": "2026-12-01T22:04:15.880Z"
-    },
-    {
-      "expression": "21.5 + 5",
-      "result": 26.5,
-      "timestamp": "2026-11-22T18:26:04.143Z"
     }
   ],
   "transactions": [
@@ -1837,6 +1869,69 @@
       "amount": 1000,
       "account": "My Opay",
       "date": "2026-12-20T11:05:03.510Z"
+    },
+    {
+      "type": "add",
+      "description": "Added ₦4,500.00 to Cash",
+      "amount": 4500,
+      "account": "Cash",
+      "date": "2026-12-20T23:18:36.178Z"
+    },
+    {
+      "type": "transfer",
+      "description": "Palmpay → My Opay",
+      "amount": 10000,
+      "account": "Palmpay",
+      "date": "2026-12-20T23:21:27.810Z"
+    },
+    {
+      "type": "goal_deposit",
+      "description": "headphones",
+      "amount": 5000,
+      "account": "Palmpay",
+      "date": "2026-12-20T23:45:13.621Z"
+    },
+    {
+      "type": "goal_deposit",
+      "description": "crypto bot",
+      "amount": 5000,
+      "account": "Palmpay",
+      "date": "2026-12-20T23:45:21.190Z"
+    },
+    {
+      "type": "goal_deposit",
+      "description": "samsung screen",
+      "amount": 5000,
+      "account": "Cash",
+      "date": "2026-12-20T23:45:25.885Z"
+    },
+    {
+      "type": "goal_deposit",
+      "description": "samsung screen",
+      "amount": 5000,
+      "account": "Cash",
+      "date": "2026-12-20T23:45:31.819Z"
+    },
+    {
+      "type": "transfer",
+      "description": "Palmpay → Cash",
+      "amount": 10000,
+      "account": "Palmpay",
+      "date": "2026-12-20T23:47:20.737Z"
+    },
+    {
+      "type": "transfer",
+      "description": "Christmas → Zenith",
+      "amount": 2000,
+      "account": "Christmas",
+      "date": "2026-12-21T07:36:24.172Z"
+    },
+    {
+      "type": "add",
+      "description": "Added ₦500.00 to Cash",
+      "amount": 500,
+      "account": "Cash",
+      "date": "2026-12-21T07:59:27.419Z"
     }
   ],
   "goals": [
@@ -2087,6 +2182,61 @@
       "current": 0,
       "date": "2026-12-03T14:34:44.653Z",
       "contributions": []
+    },
+    {
+      "id": "mxwh5hvcgj7wi3it5tu",
+      "name": "iPad screen",
+      "target": 100000,
+      "current": 0,
+      "date": "2026-12-20T23:25:54.744Z",
+      "contributions": []
+    },
+    {
+      "id": "mxwh5pp9kfi4hf98wck",
+      "name": "samsung screen",
+      "target": 150000,
+      "current": 10000,
+      "date": "2026-12-20T23:26:04.893Z",
+      "contributions": [
+        {
+          "amount": 5000,
+          "account": "Cash",
+          "date": "2026-12-20T23:45:25.885Z"
+        },
+        {
+          "amount": 5000,
+          "account": "Cash",
+          "date": "2026-12-20T23:45:31.819Z"
+        }
+      ]
+    },
+    {
+      "id": "mxwh5vmqgrn8vugaoao",
+      "name": "crypto bot",
+      "target": 50000,
+      "current": 5000,
+      "date": "2026-12-20T23:26:12.579Z",
+      "contributions": [
+        {
+          "amount": 5000,
+          "account": "Palmpay",
+          "date": "2026-12-20T23:45:21.190Z"
+        }
+      ]
+    },
+    {
+      "id": "mxwhpf7iug87qene42",
+      "name": "headphones",
+      "target": 35000,
+      "current": 5000,
+      "date": "2026-12-20T23:41:24.415Z",
+      "contributions": [
+        {
+          "amount": 5000,
+          "account": "Palmpay",
+          "date": "2026-12-20T23:45:13.621Z"
+        }
+      ]
     }
   ],
   "completedGoals": [
@@ -2152,16 +2302,10 @@
       "date": "2026-12-09T18:42:10.694Z"
     },
     {
-      "id": "mxtk116iurg5dkx6tum",
-      "note": "books mum cookies",
-      "amount": 3000,
-      "date": "2026-12-18T22:23:06.810Z"
-    },
-    {
-      "id": "mxv1gombm47nkgewqqi",
+      "id": "mxwgyhkdx7l80wa9xs9",
       "note": "6%",
       "amount": 1618,
-      "date": "2026-12-19T23:18:56.677Z"
+      "date": "2026-12-20T23:20:27.757Z"
     }
   ]
 }
