@@ -568,7 +568,7 @@ function renderGoals() {
     
     // Update storage account dropdown
     const storageSelect = document.getElementById('goalsStorageAccountSelect');
-    storageSelect.innerHTML = '<option value="">Select storage account...</option>' + generateAccountSelect();
+    storageSelect.innerHTML = '<option value="">Storage account...</option>' + generateAccountSelect();
     if (state.goalsStorageAccount) {
         storageSelect.value = state.goalsStorageAccount;
     }
