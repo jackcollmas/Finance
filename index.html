@@ -358,10 +358,21 @@
 
     <!-- Modal for Add Profit -->
     <div id="profitModal" class="modal">
-        <div class="modal-content">
+        <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
             <h3>Add Weekly Profit</h3>
             <input type="text" id="profitDescription" placeholder="Description (optional)">
             <input type="number" id="profitAmount" placeholder="Amount" min="0" step="0.01" oninput="updateProfitPreview()">
+            
+            <label class="checkbox-label">
+                <input type="checkbox" id="profitJournalModeCheck" onchange="toggleProfitJournalMode()">
+                Journal mode (just record, no obligations/payments)
+            </label>
+            
+            <div id="profitObligationsSection">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="profitWorkMoneyCheck" onchange="updateProfitPreview()">
+                    This is "work money" (pay all obligations)
+                </label>
             
             <!-- Preview Section -->
             <div id="profitPreview" class="preview-box" style="display: none;">
@@ -370,24 +381,24 @@
                     <span>Tithe (10%):</span>
                     <strong id="profitPreviewTithe">₦0.00</strong>
                 </div>
-                <div class="preview-item">
+                <div class="preview-item" id="profitPreviewSeed1Row">
                     <span>Seed 1 (6%):</span>
                     <strong id="profitPreviewSeed1">₦0.00</strong>
                 </div>
-                <div class="preview-item">
+                <div class="preview-item" id="profitPreviewSeed2Row">
                     <span>Seed 2 (4%):</span>
                     <strong id="profitPreviewSeed2">₦0.00</strong>
                 </div>
-                <div class="preview-item">
+                <div class="preview-item" id="profitPreviewChurchBuildingRow">
                     <span>Church Building (10%):</span>
                     <strong id="profitPreviewChurchBuilding">₦0.00</strong>
                 </div>
-                <div class="preview-item">
+                <div class="preview-item" id="profitPreviewMumRow">
                     <span>Mum (20%):</span>
                     <strong id="profitPreviewMum">₦0.00</strong>
                 </div>
                 <div class="preview-item" style="color: var(--success); font-weight: 600;">
-                    <span>For You (50%):</span>
+                    <span id="profitPreviewForYouLabel">For You (90%):</span>
                     <strong id="profitPreviewForYou">₦0.00</strong>
                 </div>
                 <div class="preview-item preview-highlight">
@@ -400,12 +411,25 @@
             </div>
             
             <label class="checkbox-label">
-                <input type="checkbox" id="profitPaidCheck" onchange="document.getElementById('profitAccountSelect').style.display = this.checked ? 'block' : 'none'">
+                <input type="checkbox" id="profitPaidCheck" onchange="toggleProfitPaidNowSection()">
                 Mark as paid now
             </label>
             
-            <select id="profitAccountSelect" class="account-select" style="width: 100%; margin-bottom: 1rem; display: none;">
-            </select>
+            <div id="profitPaidNowSection" style="display: none;">
+                <label>Add profit to which account(s)?</label>
+                <div class="account-splits" id="profitAddAccountSplits">
+                    <div class="split-row">
+                        <select class="account-select"></select>
+                        <div class="split-amount-wrapper">
+                            <input type="number" class="split-amount" placeholder="Amount" min="0" step="0.01" id="profitAddSplitAmount0">
+                            <button class="btn-max" onclick="setProfitAddMaxAmount(0)" title="Set to full amount">Max</button>
+                        </div>
+                        <button class="btn-icon-small" onclick="removeProfitAddSplit(this)" style="display: none;">×</button>
+                    </div>
+                </div>
+                <button class="btn-secondary btn-small" onclick="addProfitAddSplit()" style="margin-top: 8px;">+ Split Between Accounts</button>
+            </div>
+            </div>
             
             <div class="modal-actions">
                 <button class="btn-secondary" onclick="closeProfitModal()">Cancel</button>
@@ -498,14 +522,21 @@
             </div>
             
             <label class="checkbox-label">
-                <input type="checkbox" id="spendingAccountCheck" onchange="toggleSpendingAccountSelect()">
-                Assign to account now
+                <input type="checkbox" id="spendingJournalModeCheck" onchange="toggleSpendingJournalMode()">
+                Journal mode (just record, don't debit account)
             </label>
             
-            <div id="spendingAccountSelectDiv" style="display: none;">
-                <label>Paid from which account?</label>
-                <select id="spendingAccountSelect" class="account-select" style="width: 100%; margin-bottom: 1rem;">
-                </select>
+            <div id="spendingAccountSection">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="spendingAccountCheck" onchange="toggleSpendingAccountSelect()">
+                    Assign to account now
+                </label>
+                
+                <div id="spendingAccountSelectDiv" style="display: none;">
+                    <label>Paid from which account?</label>
+                    <select id="spendingAccountSelect" class="account-select" style="width: 100%; margin-bottom: 1rem;">
+                    </select>
+                </div>
             </div>
             
             <div class="modal-actions">

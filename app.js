@@ -359,12 +359,24 @@ function renderProfits() {
         profitsList.innerHTML = '<div class="empty-state">No profits recorded yet</div>';
     } else {
         profitsList.innerHTML = state.profits.map(profit => {
+            const isWorkMoney = profit.isWorkMoney || false;
             const tithe = profit.amount * 0.1;
-            const seed1 = profit.amount * 0.06;
-            const seed2 = profit.amount * 0.04;
-            const churchBuilding = profit.amount * 0.1;
-            const mum = profit.amount * 0.2;
-            const forYou = profit.amount * 0.5;
+            let seed1, seed2, churchBuilding, mum, forYou;
+            
+            if (isWorkMoney) {
+                seed1 = profit.amount * 0.06;
+                seed2 = profit.amount * 0.04;
+                churchBuilding = profit.amount * 0.1;
+                mum = profit.amount * 0.2;
+                forYou = profit.amount * 0.5;
+            } else {
+                seed1 = 0;
+                seed2 = 0;
+                churchBuilding = 0;
+                mum = 0;
+                forYou = profit.amount * 0.9;
+            }
+            
             let paidToText = '';
             if (profit.paid) {
                 if (profit.paidTo === 'multiple' && profit.splits) {
@@ -373,19 +385,28 @@ function renderProfits() {
                     paidToText = `Added to ${getAccountName(profit.paidTo)}`;
                 }
             }
+            
+            const detailsHTML = isWorkMoney ? `
+                <span>Amount: ${formatCurrency(profit.amount)} <span style="color: var(--warning);">(Work Money)</span></span>
+                <span class="profit-tithe">Tithe (10%): ${formatCurrency(tithe)}</span>
+                <span class="profit-tithe">Seed 1 (6%): ${formatCurrency(seed1)}</span>
+                <span class="profit-tithe">Seed 2 (4%): ${formatCurrency(seed2)}</span>
+                <span class="profit-tithe">Church Building (10%): ${formatCurrency(churchBuilding)}</span>
+                <span class="profit-tithe">Mum (20%): ${formatCurrency(mum)}</span>
+                <span class="profit-tithe">For You (50%): ${formatCurrency(forYou)}</span>
+            ` : `
+                <span>Amount: ${formatCurrency(profit.amount)} <span style="color: var(--success);">(Free Money)</span></span>
+                <span class="profit-tithe">Tithe (10%): ${formatCurrency(tithe)}</span>
+                <span class="profit-tithe">For You (90%): ${formatCurrency(forYou)}</span>
+            `;
+            
             return `
                 <div class="profit-item ${profit.paid ? 'paid' : ''}">
                     <div class="profit-content">
                         <div class="profit-info">
                             <div class="profit-desc">${profit.description || 'Profit'}</div>
                             <div class="profit-details">
-                                <span>Amount: ${formatCurrency(profit.amount)}</span>
-                                <span class="profit-tithe">Tithe (10%): ${formatCurrency(tithe)}</span>
-                                <span class="profit-tithe">Seed 1 (6%): ${formatCurrency(seed1)}</span>
-                                <span class="profit-tithe">Seed 2 (4%): ${formatCurrency(seed2)}</span>
-                                <span class="profit-tithe">Church Building (10%): ${formatCurrency(churchBuilding)}</span>
-                                <span class="profit-tithe">Mum (20%): ${formatCurrency(mum)}</span>
-                                <span class="profit-tithe">For You (50%): ${formatCurrency(forYou)}</span>
+                                ${detailsHTML}
                             </div>
                             ${profit.paid ? `<div class="profit-status">✓ ${paidToText}</div>` : ''}
                         </div>
@@ -1471,8 +1492,10 @@ document.addEventListener('click', (e) => {
 function addSpending() {
     document.getElementById('spendingDescription').value = '';
     document.getElementById('spendingAmount').value = '';
+    document.getElementById('spendingJournalModeCheck').checked = false;
     document.getElementById('spendingAccountCheck').checked = false;
     document.getElementById('spendingAccountSelectDiv').style.display = 'none';
+    document.getElementById('spendingAccountSection').style.display = 'block';
     document.getElementById('spendingPreview').style.display = 'none';
     
     // Populate account select
@@ -1483,9 +1506,15 @@ function addSpending() {
     setTimeout(() => document.getElementById('spendingDescription').focus(), 100);
 }
 
+function toggleSpendingJournalMode() {
+    const isJournal = document.getElementById('spendingJournalModeCheck').checked;
+    document.getElementById('spendingAccountSection').style.display = isJournal ? 'none' : 'block';
+}
+
 function confirmAddSpending() {
     const description = document.getElementById('spendingDescription').value.trim();
     const amount = parseFloat(document.getElementById('spendingAmount').value);
+    const isJournalMode = document.getElementById('spendingJournalModeCheck').checked;
     const assignNow = document.getElementById('spendingAccountCheck').checked;
     const account = assignNow ? document.getElementById('spendingAccountSelect').value : null;
 
@@ -1499,31 +1528,13 @@ function confirmAddSpending() {
         return;
     }
 
-    // If assigning now, check if account has sufficient funds
-    if (assignNow && state.accounts[account] < amount) {
-        const accountName = getAccountName(account);
-        showConfirmModal(
-            'Insufficient Funds',
-            `${accountName} has ${formatCurrency(state.accounts[account])} but you're spending ${formatCurrency(amount)}.`,
-            'Continue anyway?',
-            () => {
-                recordSpending(description, amount, account);
-            },
-            'Continue'
-        );
-        return;
-    }
-
-    recordSpending(description, amount, account);
-}
-
-function recordSpending(description, amount, account) {
     const spending = {
         id: generateId(),
         description: description,
         amount: amount,
+        isJournalMode: isJournalMode,
         account: account,
-        paid: account !== null,
+        paid: isJournalMode ? true : (account !== null), // Journal mode is always "paid" (recorded)
         date: new Date().toISOString()
     };
 
@@ -1533,8 +1544,25 @@ function recordSpending(description, amount, account) {
 
     state.spendings.push(spending);
     
-    // Only debit if account is assigned
-    if (account) {
+    // Only debit if NOT journal mode and account is assigned
+    if (!isJournalMode && account) {
+        // If assigning now, check if account has sufficient funds
+        if (state.accounts[account] < amount) {
+            const accountName = getAccountName(account);
+            showConfirmModal(
+                'Insufficient Funds',
+                `${accountName} has ${formatCurrency(state.accounts[account])} but you're spending ${formatCurrency(amount)}.`,
+                'Continue anyway?',
+                () => {
+                    state.accounts[account] -= amount;
+                    saveState();
+                    render();
+                    closeSpendingModal();
+                },
+                'Continue'
+            );
+            return;
+        }
         state.accounts[account] -= amount;
     }
 
@@ -1737,18 +1765,94 @@ function confirmMoneyAction() {
 function addProfit() {
     document.getElementById('profitDescription').value = '';
     document.getElementById('profitAmount').value = '';
+    document.getElementById('profitJournalModeCheck').checked = false;
+    document.getElementById('profitWorkMoneyCheck').checked = false;
     document.getElementById('profitPreview').style.display = 'none';
     document.getElementById('profitPaidCheck').checked = false;
-    document.getElementById('profitAccountSelect').style.display = 'none';
+    document.getElementById('profitPaidNowSection').style.display = 'none';
+    document.getElementById('profitObligationsSection').style.display = 'block';
+    
+    // Reset splits
+    const splitsContainer = document.getElementById('profitAddAccountSplits');
+    splitsContainer.innerHTML = `
+        <div class="split-row">
+            <select class="account-select">${generateAccountSelect()}</select>
+            <div class="split-amount-wrapper">
+                <input type="number" class="split-amount" placeholder="Amount" min="0" step="0.01" id="profitAddSplitAmount0">
+                <button class="btn-max" onclick="setProfitAddMaxAmount(0)" title="Set to full amount">Max</button>
+            </div>
+            <button class="btn-icon-small" onclick="removeProfitAddSplit(this)" style="display: none;">×</button>
+        </div>
+    `;
+    
     showModal('profitModal');
     setTimeout(() => document.getElementById('profitDescription').focus(), 100);
+}
+
+function toggleProfitPaidNowSection() {
+    const isChecked = document.getElementById('profitPaidCheck').checked;
+    const section = document.getElementById('profitPaidNowSection');
+    section.style.display = isChecked ? 'block' : 'none';
+    
+    if (isChecked) {
+        // Populate account selects
+        const selects = section.querySelectorAll('.account-select');
+        selects.forEach(select => {
+            select.innerHTML = generateAccountSelect();
+        });
+    }
+}
+
+function setProfitAddMaxAmount(index) {
+    const amount = parseFloat(document.getElementById('profitAmount').value) || 0;
+    const input = document.getElementById(`profitAddSplitAmount${index}`);
+    if (input) {
+        input.value = amount;
+    }
+}
+
+function addProfitAddSplit() {
+    const splitsContainer = document.getElementById('profitAddAccountSplits');
+    const currentCount = splitsContainer.querySelectorAll('.split-row').length;
+    const splitRow = document.createElement('div');
+    splitRow.className = 'split-row';
+    splitRow.innerHTML = `
+        <select class="account-select">${generateAccountSelect()}</select>
+        <input type="number" class="split-amount" placeholder="Amount" min="0" step="0.01">
+        <button class="btn-icon-small" onclick="removeProfitAddSplit(this)">×</button>
+    `;
+    splitsContainer.appendChild(splitRow);
+
+    // Show remove button on all rows if more than one
+    const removeButtons = splitsContainer.querySelectorAll('.btn-icon-small');
+    if (removeButtons.length > 1) {
+        removeButtons.forEach(btn => btn.style.display = 'flex');
+    }
+}
+
+function removeProfitAddSplit(button) {
+    const splitsContainer = document.getElementById('profitAddAccountSplits');
+    const splitRow = button.closest('.split-row');
+    splitRow.remove();
+
+    // Hide remove buttons if only one row left
+    const removeButtons = splitsContainer.querySelectorAll('.btn-icon-small');
+    if (removeButtons.length === 1) {
+        removeButtons[0].style.display = 'none';
+    }
+}
+
+function toggleProfitJournalMode() {
+    const isJournal = document.getElementById('profitJournalModeCheck').checked;
+    document.getElementById('profitObligationsSection').style.display = isJournal ? 'none' : 'block';
 }
 
 function confirmAddProfit() {
     const description = document.getElementById('profitDescription').value.trim();
     const amount = parseFloat(document.getElementById('profitAmount').value);
+    const isJournalMode = document.getElementById('profitJournalModeCheck').checked;
+    const isWorkMoney = document.getElementById('profitWorkMoneyCheck').checked;
     const markPaidNow = document.getElementById('profitPaidCheck').checked;
-    const account = markPaidNow ? document.getElementById('profitAccountSelect').value : null;
 
     if (!amount || amount <= 0) {
         alert('Please enter a valid amount');
@@ -1759,35 +1863,80 @@ function confirmAddProfit() {
         id: generateId(),
         description: description || 'Profit',
         amount: amount,
+        isJournalMode: isJournalMode,
+        isWorkMoney: isWorkMoney,
         paid: markPaidNow,
-        paidTo: markPaidNow ? account : null,
+        paidTo: null,
         date: new Date().toISOString()
     };
 
-    // If marking as paid now, add the FULL amount to the selected account
-    if (markPaidNow && account) {
-        state.accounts[account] += amount;
-        profit.splits = [{ account: account, amount: amount }];
+    // If journal mode, just record without money movement
+    if (isJournalMode) {
+        state.profits.push(profit);
+        saveState();
+        render();
+        closeProfitModal();
+        return;
+    }
+
+    // If marking as paid now, get splits and add to accounts
+    if (markPaidNow) {
+        const splits = [];
+        const splitRows = document.querySelectorAll('#profitAddAccountSplits .split-row');
+        
+        splitRows.forEach(row => {
+            const account = row.querySelector('.account-select').value;
+            const splitAmount = parseFloat(row.querySelector('.split-amount').value);
+            if (splitAmount && splitAmount > 0) {
+                splits.push({ account, amount: splitAmount });
+            }
+        });
+
+        if (splits.length === 0) {
+            alert('Please enter amounts to add to your accounts');
+            return;
+        }
+
+        // Verify total matches full profit amount
+        const totalSplits = splits.reduce((sum, split) => sum + split.amount, 0);
+        if (Math.abs(totalSplits - amount) > 0.01) {
+            alert(`Total amounts (${formatCurrency(totalSplits)}) must equal profit amount (${formatCurrency(amount)})`);
+            return;
+        }
+
+        // Add money to accounts
+        splits.forEach(split => {
+            state.accounts[split.account] += split.amount;
+        });
+
+        profit.paid = true;
+        profit.paidTo = splits.length === 1 ? splits[0].account : 'multiple';
+        profit.splits = splits;
     }
 
     state.profits.push(profit);
-    
-    // Add allocations: 10% tithe, 6% seed1, 4% seed2, 10% church building, 20% mum
-    const tithe = amount * 0.1;
-    const seed1 = amount * 0.06;
-    const seed2 = amount * 0.04;
-    const churchBuilding = amount * 0.1;
-    const mum = amount * 0.2;
     
     if (!state.obligations) {
         state.obligations = { tithe: 0, seed1: 0, seed2: 0, churchBuilding: 0, mum: 0 };
     }
     
+    // Always add tithe
+    const tithe = amount * 0.1;
     state.obligations.tithe += tithe;
-    state.obligations.seed1 += seed1;
-    state.obligations.seed2 += seed2;
-    state.obligations.churchBuilding += churchBuilding;
-    state.obligations.mum += mum;
+    
+    if (isWorkMoney) {
+        // Work money - add all obligations (50% total)
+        const seed1 = amount * 0.06;
+        const seed2 = amount * 0.04;
+        const churchBuilding = amount * 0.1;
+        const mum = amount * 0.2;
+        
+        state.obligations.seed1 += seed1;
+        state.obligations.seed2 += seed2;
+        state.obligations.churchBuilding += churchBuilding;
+        state.obligations.mum += mum;
+    }
+    // Free money - only tithe (already added above)
     
     saveState();
     render();
@@ -2750,6 +2899,7 @@ function calculateCurrentAfterBillsAndTithe() {
 
 function updateProfitPreview() {
     const amount = parseFloat(document.getElementById('profitAmount').value) || 0;
+    const isWorkMoney = document.getElementById('profitWorkMoneyCheck').checked;
     const previewBox = document.getElementById('profitPreview');
     
     if (amount <= 0) {
@@ -2760,17 +2910,40 @@ function updateProfitPreview() {
     previewBox.style.display = 'block';
     
     const tithe = amount * 0.1;
-    const seed1 = amount * 0.06;
-    const seed2 = amount * 0.04;
-    const churchBuilding = amount * 0.1;
-    const mum = amount * 0.2;
-    const forYou = amount * 0.5;
+    let seed1, seed2, churchBuilding, mum, forYou, forYouPercent;
+    
+    if (isWorkMoney) {
+        // Work money - pay all obligations (50% total)
+        seed1 = amount * 0.06;
+        seed2 = amount * 0.04;
+        churchBuilding = amount * 0.1;
+        mum = amount * 0.2;
+        forYou = amount * 0.5;
+        forYouPercent = '50%';
+        
+        // Show all rows
+        document.getElementById('profitPreviewSeed1Row').style.display = 'flex';
+        document.getElementById('profitPreviewSeed2Row').style.display = 'flex';
+        document.getElementById('profitPreviewChurchBuildingRow').style.display = 'flex';
+        document.getElementById('profitPreviewMumRow').style.display = 'flex';
+    } else {
+        // Free money - only tithe (10% total)
+        seed1 = 0;
+        seed2 = 0;
+        churchBuilding = 0;
+        mum = 0;
+        forYou = amount * 0.9;
+        forYouPercent = '90%';
+        
+        // Hide other rows
+        document.getElementById('profitPreviewSeed1Row').style.display = 'none';
+        document.getElementById('profitPreviewSeed2Row').style.display = 'none';
+        document.getElementById('profitPreviewChurchBuildingRow').style.display = 'none';
+        document.getElementById('profitPreviewMumRow').style.display = 'none';
+    }
+    
     const currentAfter = calculateCurrentAfterBillsAndTithe();
-    
-    // Net profit after all deductions (50% for you)
     const netProfit = forYou;
-    
-    // New "After Bills & Tithe" = current + net profit
     const newAfter = currentAfter + netProfit;
     
     document.getElementById('profitPreviewTithe').textContent = formatCurrency(tithe);
@@ -2779,6 +2952,7 @@ function updateProfitPreview() {
     document.getElementById('profitPreviewChurchBuilding').textContent = formatCurrency(churchBuilding);
     document.getElementById('profitPreviewMum').textContent = formatCurrency(mum);
     document.getElementById('profitPreviewForYou').textContent = formatCurrency(forYou);
+    document.getElementById('profitPreviewForYouLabel').textContent = `For You (${forYouPercent}):`;
     document.getElementById('profitPreviewAfter').textContent = formatCurrency(newAfter);
     document.getElementById('profitPreviewCurrent').textContent = formatCurrency(currentAfter);
 }
